@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L011",
+  "kind": "pitfall-add",
+  "source": "九月的麦浪 EP001（2026-11-29）",
+  "confirm": "用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表）",
+  "evidence": "Clip00004 首批 a1 镜头 2",
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "36",
+    "before": null,
+    "after": "| 36 | 一个中景里塞进战车、马车、马和两个人，物体互相粘连：马头长在坦克上、镰刀变扫帚 | 主体太多、彼此重叠 | 一个镜头的主要物体不超过 2–3 个，写明彼此之间隔开的距离 | Clip00004 首批 a1 镜头 2 | 观察（1 次） |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "2f218d8575044ff0063b65d6f15d237295a927765e7354de4dacc40813444808",
+      "after_hash": "2b51d1a25340494b9626c995ecdce71ed80df62691afe7d9d7a841c47cc0394e",
+      "edits": [
+        {
+          "offset": 7150,
+          "before": "",
+          "after": "| 36 | 一个中景里塞进战车、马车、马和两个人，物体互相粘连：马头长在坦克上、镰刀变扫帚 | 主体太多、彼此重叠 | 一个镜头的主要物体不超过 2–3 个，写明彼此之间隔开的距离 | Clip00004 首批 a1 镜头 2 | 观察（1 次） |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "f361b12a6430f444ffb047e2cc823854c58cb05f5b49077264300a084a68e2ed",
+      "after_hash": "8ede421e1fcb9241e21e2748e16dce7257c4a2267db0d367a1de3cf38f5b5d59",
+      "edits": [
+        {
+          "offset": 2364,
+          "before": "",
+          "after": "| L011 | 2026-11-29 | 九月的麦浪 EP001（2026-11-29） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑表新增 #36：一个中景里塞进战车、马车、马和两个人，物体互相粘连：马头长在坦克上、镰刀变扫帚 | 观察 | 用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表） | 见经验操作/L011.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L012",
+  "kind": "pitfall-add",
+  "source": "九月的麦浪 EP001（2026-11-29）",
+  "confirm": "用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表）",
+  "evidence": "Clip00007 a1 镜头 2；a3 加开场状态后正常",
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "37",
+    "before": null,
+    "after": "| 37 | 写\"帽子被风卷走\"这类状态变化，模型直接从结果开场（一开始就没帽子） | retention 里写了\"之后不再戴帽\"，模型提前执行 | 写明\"镜头开始时还戴着……\"，再写变化的时刻和过程 | Clip00007 a1 镜头 2；a3 加开场状态后正常 | 观察（1 次） |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "2b51d1a25340494b9626c995ecdce71ed80df62691afe7d9d7a841c47cc0394e",
+      "after_hash": "705382082d072e3c97513c0edff86c47b0557a128008ad0113ce4aaff087d534",
+      "edits": [
+        {
+          "offset": 7277,
+          "before": "",
+          "after": "| 37 | 写\"帽子被风卷走\"这类状态变化，模型直接从结果开场（一开始就没帽子） | retention 里写了\"之后不再戴帽\"，模型提前执行 | 写明\"镜头开始时还戴着……\"，再写变化的时刻和过程 | Clip00007 a1 镜头 2；a3 加开场状态后正常 | 观察（1 次） |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "8ede421e1fcb9241e21e2748e16dce7257c4a2267db0d367a1de3cf38f5b5d59",
+      "after_hash": "98e8b0c63da1b9cea23d1a21713e3af0ac6d80745c89b6446b21f215ff4d0232",
+      "edits": [
+        {
+          "offset": 2589,
+          "before": "",
+          "after": "| L012 | 2026-11-29 | 九月的麦浪 EP001（2026-11-29） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑表新增 #37：写\"帽子被风卷走\"这类状态变化，模型直接从结果开场（一开始就没帽子） | 观察 | 用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表） | 见经验操作/L012.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}

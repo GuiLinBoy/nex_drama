@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L009",
+  "kind": "pitfall-add",
+  "source": "九月的麦浪 EP001（2026-11-29）",
+  "confirm": "用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表）",
+  "evidence": "首批竖版飞机特写 3 次（条纹/棋盘格/十字）；Clip00007 a1 白十字；Clip00009 a1 车身乱码字母",
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "34",
+    "before": null,
+    "after": "| 34 | 近景、中景的飞机和坦克被补画标志：机身白十字、棋盘格、条纹，车身乱码字母 | 模型对二战载具的先验；提示词写\"素净无标志\"不够 | 载具保持远景、剪影或运动模糊，不做机腹或车身特写；出现即重跑或后期遮挡 | 首批竖版飞机特写 3 次（条纹/棋盘格/十字）；Clip00007 a1 白十字；Clip00009 a1 车身乱码字母 | 已证实（九月的麦浪 EP001（2026-11-29），5 次） |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "e488405a8324799f2e3b0b64537dba2b96ea3709388f139940557f08930f23ac",
+      "after_hash": "3633ff00a3335bf7a37806721b91c63b1945871eff52ff2e4272674c4b3b4569",
+      "edits": [
+        {
+          "offset": 6792,
+          "before": "",
+          "after": "| 34 | 近景、中景的飞机和坦克被补画标志：机身白十字、棋盘格、条纹，车身乱码字母 | 模型对二战载具的先验；提示词写\"素净无标志\"不够 | 载具保持远景、剪影或运动模糊，不做机腹或车身特写；出现即重跑或后期遮挡 | 首批竖版飞机特写 3 次（条纹/棋盘格/十字）；Clip00007 a1 白十字；Clip00009 a1 车身乱码字母 | 已证实（九月的麦浪 EP001（2026-11-29），5 次） |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "dd360a522f1fd8dc72c211c576e7d8ed46a37e596368a3b629e60340e6f816c1",
+      "after_hash": "97c2151891e69a0f0604977f3e1ce1c3ecda277a7bff7c3082c959e2571390e2",
+      "edits": [
+        {
+          "offset": 1926,
+          "before": "",
+          "after": "| L009 | 2026-11-29 | 九月的麦浪 EP001（2026-11-29） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑表新增 #34：近景、中景的飞机和坦克被补画标志：机身白十字、棋盘格、条纹，车身乱码字母 | 规则 | 用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表） | 见经验操作/L009.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}

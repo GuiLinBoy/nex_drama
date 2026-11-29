@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L010",
+  "kind": "pitfall-add",
+  "source": "九月的麦浪 EP001（2026-11-29）",
+  "confirm": "用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表）",
+  "evidence": "Clip00005 a1（天空人影）、a3（马车上方飘篷布和箱子）",
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "35",
+    "before": null,
+    "after": "| 35 | 纯天空或大面积天空的镜头里长出漂浮物：半透明人影、篷布、箱子 | 推测：人群参考图里的人和行李渗进天空 | 天空镜头写明\"天空干净，只有飞机\"；该镜头不需要人群时压低天空占比或不传人群图 | Clip00005 a1（天空人影）、a3（马车上方飘篷布和箱子） | 观察（2 次） |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "3633ff00a3335bf7a37806721b91c63b1945871eff52ff2e4272674c4b3b4569",
+      "after_hash": "2f218d8575044ff0063b65d6f15d237295a927765e7354de4dacc40813444808",
+      "edits": [
+        {
+          "offset": 7001,
+          "before": "",
+          "after": "| 35 | 纯天空或大面积天空的镜头里长出漂浮物：半透明人影、篷布、箱子 | 推测：人群参考图里的人和行李渗进天空 | 天空镜头写明\"天空干净，只有飞机\"；该镜头不需要人群时压低天空占比或不传人群图 | Clip00005 a1（天空人影）、a3（马车上方飘篷布和箱子） | 观察（2 次） |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "97c2151891e69a0f0604977f3e1ce1c3ecda277a7bff7c3082c959e2571390e2",
+      "after_hash": "f361b12a6430f444ffb047e2cc823854c58cb05f5b49077264300a084a68e2ed",
+      "edits": [
+        {
+          "offset": 2148,
+          "before": "",
+          "after": "| L010 | 2026-11-29 | 九月的麦浪 EP001（2026-11-29） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑表新增 #35：纯天空或大面积天空的镜头里长出漂浮物：半透明人影、篷布、箱子 | 观察 | 用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表） | 见经验操作/L010.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}

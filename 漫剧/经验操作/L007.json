@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L007",
+  "kind": "pitfall-add",
+  "source": "九月的麦浪 EP001（2026-11-29）",
+  "confirm": "用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表）",
+  "evidence": "Clip00004 首批 a2、第 2 版、第 4 版（裁切逐帧对比，4 秒漂约 50 像素）",
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "32",
+    "before": null,
+    "after": "| 32 | 大远景里十来像素高的人物\"滑行\"：腿不动，整体沿路漂移 | 尺度太小画不出迈腿；被画面里同方向运动的战车和尘土带着漂 | 改用 FL2VA，首尾帧里人物用同一块像素锁定；或给人物明确的原地动作 | Clip00004 首批 a2、第 2 版、第 4 版（裁切逐帧对比，4 秒漂约 50 像素） | 观察（3 次） |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "a0351af149277ff09c0d8294d5fe59221b841e3755375fdf3d1ebd8919be6cec",
+      "after_hash": "78bfc7b32a13c0840f0e62cb52f43f93002535bba5bb3e308034b653c166abd5",
+      "edits": [
+        {
+          "offset": 6439,
+          "before": "",
+          "after": "| 32 | 大远景里十来像素高的人物\"滑行\"：腿不动，整体沿路漂移 | 尺度太小画不出迈腿；被画面里同方向运动的战车和尘土带着漂 | 改用 FL2VA，首尾帧里人物用同一块像素锁定；或给人物明确的原地动作 | Clip00004 首批 a2、第 2 版、第 4 版（裁切逐帧对比，4 秒漂约 50 像素） | 观察（3 次） |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "9c2595332c51222b16ffce57baf5d015b22a8a925d34d60c7b2f8c8c31babcda",
+      "after_hash": "908e123cf62939e0cf953eb926c5d1bc05af304d6946bad90487d69d32f0db27",
+      "edits": [
+        {
+          "offset": 1491,
+          "before": "",
+          "after": "| L007 | 2026-11-29 | 九月的麦浪 EP001（2026-11-29） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑表新增 #32：大远景里十来像素高的人物\"滑行\"：腿不动，整体沿路漂移 | 观察 | 用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表） | 见经验操作/L007.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}

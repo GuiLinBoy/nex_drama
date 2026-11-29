@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L005",
+  "kind": "pitfall-add",
+  "source": "九月的麦浪 EP001（2026-11-29）",
+  "confirm": "用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表）",
+  "evidence": "Clip00004 第 2/3/4 版（runs/20261129-ep001-r2 a1–a3），参考图 P00001 v5",
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "30",
+    "before": null,
+    "after": "| 30 | 全参考里文字写明\"坡顶没有战车\"\"人站着不动\"，画面照样出现，改三次提示词都去不掉 | 参考生视频照搬参考图的构图和动作：战车参考图本身就是坡面铺满战车、难民沿路走；文字压不过参考图 | 参考图要画成\"这一刻该有的样子\"；图和文字冲突时改图不改字，或改用首尾帧锁定构图 | Clip00004 第 2/3/4 版（runs/20261129-ep001-r2 a1–a3），参考图 P00001 v5 | 观察（3 次） |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "6ab02e95f67f78a4b12ca299b22891030273ea3979d0354708ae152b74a8a5ce",
+      "after_hash": "ee521188dc0296c2afdfacd41b22fa3318ae2f96d3fb12af7734ed65a8b68945",
+      "edits": [
+        {
+          "offset": 6060,
+          "before": "",
+          "after": "| 30 | 全参考里文字写明\"坡顶没有战车\"\"人站着不动\"，画面照样出现，改三次提示词都去不掉 | 参考生视频照搬参考图的构图和动作：战车参考图本身就是坡面铺满战车、难民沿路走；文字压不过参考图 | 参考图要画成\"这一刻该有的样子\"；图和文字冲突时改图不改字，或改用首尾帧锁定构图 | Clip00004 第 2/3/4 版（runs/20261129-ep001-r2 a1–a3），参考图 P00001 v5 | 观察（3 次） |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "de1d814c00e0eb61f7d60a34991c0785bef7ff3411ba508b7209450808732ffb",
+      "after_hash": "4857f5218ebef0257754722d0e50e799f5ed9487680cddfed3ea13aead649241",
+      "edits": [
+        {
+          "offset": 1036,
+          "before": "",
+          "after": "| L005 | 2026-11-29 | 九月的麦浪 EP001（2026-11-29） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑表新增 #30：全参考里文字写明\"坡顶没有战车\"\"人站着不动\"，画面照样出现，改三次提示词都去不掉 | 观察 | 用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表） | 见经验操作/L005.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}

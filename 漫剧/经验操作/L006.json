@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L006",
+  "kind": "pitfall-add",
+  "source": "九月的麦浪 EP001（2026-11-29）",
+  "confirm": "用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表）",
+  "evidence": "Clip00004 首批 a1（天线变旋翼）；第 2–4 版坡顶战车",
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "31",
+    "before": null,
+    "after": "| 31 | 否定描述无效甚至起反作用：\"没有天线\"画出旋翼状大天线，\"坡顶没有战车\"反而冒出一排 | 推测：否定句里的名词仍被当成要画的内容 | 只写正面描述（\"坡顶线干干净净\"等）；要排除的东西从参考图或首帧里拿掉 | Clip00004 首批 a1（天线变旋翼）；第 2–4 版坡顶战车 | 观察（2 次） |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "ee521188dc0296c2afdfacd41b22fa3318ae2f96d3fb12af7734ed65a8b68945",
+      "after_hash": "a0351af149277ff09c0d8294d5fe59221b841e3755375fdf3d1ebd8919be6cec",
+      "edits": [
+        {
+          "offset": 6280,
+          "before": "",
+          "after": "| 31 | 否定描述无效甚至起反作用：\"没有天线\"画出旋翼状大天线，\"坡顶没有战车\"反而冒出一排 | 推测：否定句里的名词仍被当成要画的内容 | 只写正面描述（\"坡顶线干干净净\"等）；要排除的东西从参考图或首帧里拿掉 | Clip00004 首批 a1（天线变旋翼）；第 2–4 版坡顶战车 | 观察（2 次） |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "4857f5218ebef0257754722d0e50e799f5ed9487680cddfed3ea13aead649241",
+      "after_hash": "9c2595332c51222b16ffce57baf5d015b22a8a925d34d60c7b2f8c8c31babcda",
+      "edits": [
+        {
+          "offset": 1263,
+          "before": "",
+          "after": "| L006 | 2026-11-29 | 九月的麦浪 EP001（2026-11-29） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑表新增 #31：否定描述无效甚至起反作用：\"没有天线\"画出旋翼状大天线，\"坡顶没有战车\"反而冒出一排 | 观察 | 用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表） | 见经验操作/L006.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}

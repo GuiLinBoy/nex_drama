@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L013",
+  "kind": "pitfall-add",
+  "source": "九月的麦浪 EP001（2026-11-29）",
+  "confirm": "用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表）",
+  "evidence": "Clip00003 a1（用户：\"第二张图片飞的是鸟吗\"）",
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "38",
+    "before": null,
+    "after": "| 38 | 惊飞的鸟群画成尖翅剪影，在有飞机的片子里被看成飞机 | 小尺度剪影和飞机形状相近 | 有飞机的片子不用鸟群做预兆，改用尘土、声音和人物反应 | Clip00003 a1（用户：\"第二张图片飞的是鸟吗\"） | 观察（1 次） |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "705382082d072e3c97513c0edff86c47b0557a128008ad0113ce4aaff087d534",
+      "after_hash": "880d3806d231c29db220cdf71337703d16b10651248360bef97866d887232b29",
+      "edits": [
+        {
+          "offset": 7422,
+          "before": "",
+          "after": "| 38 | 惊飞的鸟群画成尖翅剪影，在有飞机的片子里被看成飞机 | 小尺度剪影和飞机形状相近 | 有飞机的片子不用鸟群做预兆，改用尘土、声音和人物反应 | Clip00003 a1（用户：\"第二张图片飞的是鸟吗\"） | 观察（1 次） |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "98e8b0c63da1b9cea23d1a21713e3af0ac6d80745c89b6446b21f215ff4d0232",
+      "after_hash": "b646d96080f6f0fef61d609d267e1630eec0fafb9c1c8ccf02533227a92234d3",
+      "edits": [
+        {
+          "offset": 2809,
+          "before": "",
+          "after": "| L013 | 2026-11-29 | 九月的麦浪 EP001（2026-11-29） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑表新增 #38：惊飞的鸟群画成尖翅剪影，在有飞机的片子里被看成飞机 | 观察 | 用户 2026-11-29：\"全部写入\"（确认把本次生成复盘的 9 条 H3 规律写入坑表） | 见经验操作/L013.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}
