@@ -1,0 +1,731 @@
+openapi: 3.1.0
+info:
+  title: Nex Drama Cloud Workbench API
+  version: 1.0.0
+  description: |
+    AI 短剧云端工作台 REST API（Go + PostgreSQL 17 + River + Aliyun OSS + Nex User 管理员鉴权）。
+    除 `/healthz` 与 `/api/v1/auth/*` 外，所有业务端点均强制实时校验 `nex_user` 会话且要求 `role=admin`（写操作同时校验 `Origin` 与 `X-CSRF-Token`）；
+    `/mcp` 端点支持独立 Bearer Token（`MCP_BEARER_TOKEN`）供 Nex MCP 网关接入。
+servers:
+  - url: https://drama.nexorai.com.cn
+    description: 生产云端服务
+  - url: http://127.0.0.1:8080
+    description: 本地开发环境
+security:
+  - nexUserSession: []
+paths:
+  /healthz:
+    get:
+      summary: 服务与数据库健康检查
+      security: []
+      responses:
+        "200":
+          description: 正常
+  /api/v1/auth/session:
+    get:
+      summary: 查询当前 nex_user 管理员会话与 CSRF Token
+      security: []
+      responses:
+        "200":
+          description: 会话状态（authenticated / user / csrfToken / loginUrl）
+  /api/v1/auth/login:
+    get:
+      summary: 重定向至 Nex 用户中心登录页
+      security: []
+      responses:
+        "302":
+          description: Redirect
+  /api/v1/auth/logout:
+    get:
+      summary: 重定向至 Nex 用户中心退出页
+      security: []
+      responses:
+        "302":
+          description: Redirect
+  /api/v1/settings/runtime:
+    get:
+      summary: 获取全局运行与并发配额设置
+      responses:
+        "200":
+          description: RuntimeSettings
+    patch:
+      summary: 更新全局并发上限、每日生图限额与预算软硬门槛
+      responses:
+        "200":
+          description: 已更新
+  /api/v1/providers:
+    get:
+      summary: 列出已配置的 AI/媒体 Provider（密钥仅脱敏展示）
+      responses:
+        "200":
+          description: Provider 列表
+    post:
+      summary: 新增可配置 AI/媒体 Provider（API Key 使用 AES-256-GCM 密文存储）
+      responses:
+        "201":
+          description: 创建成功
+  /api/v1/providers/{id}:
+    patch:
+      summary: 更新 Provider 配置或轮换密钥
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 更新成功
+    delete:
+      summary: 删除 Provider
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 已删除
+  /api/v1/providers/{id}/test:
+    post:
+      summary: 连通性测试或 MiniMax 账户余额查询
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 测试结果
+  /api/v1/projects:
+    get:
+      summary: 列出云端短剧作品及进度统计
+      responses:
+        "200":
+          description: 作品列表
+    post:
+      summary: 创建新短剧作品（自动创建默认剧集与预算批次）
+      responses:
+        "201":
+          description: 创建成功
+  /api/v1/projects/{id}:
+    get:
+      summary: 获取作品完整工作区聚合视图（剧集、剧本、资产、音色、片段、审核、预算、渲染）
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: ProjectWorkspace
+    patch:
+      summary: 更新作品属性、画幅、题材或流程模式（strict / streamlined / auto）
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 更新成功
+    delete:
+      summary: 删除作品及其级联数据
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 已删除
+  /api/v1/projects/{id}/documents:
+    post:
+      summary: 新增或更新源剧本文档
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 已保存
+  /api/v1/documents/{docId}:
+    delete:
+      summary: 删除源剧本文档
+      parameters:
+        - name: docId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 已删除
+  /api/v1/projects/{id}/episodes:
+    post:
+      summary: 新增分集
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "201":
+          description: 创建成功
+  /api/v1/episodes/{epId}:
+    patch:
+      summary: 更新分集信息或画幅模式
+      parameters:
+        - name: epId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 更新成功
+  /api/v1/projects/{id}/canvas-layout:
+    get:
+      summary: 获取 React Flow 无限画布节点布局
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 布局 JSON
+    put:
+      summary: 保存无限画布节点位置与视口状态
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 已保存
+  /api/v1/projects/{id}/events:
+    get:
+      summary: 订阅项目级 Server-Sent Events 实时任务与状态推送
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: text/event-stream
+  /api/v1/projects/{id}/assets:
+    post:
+      summary: 创建角色/场景/道具资产
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "201":
+          description: 创建成功
+  /api/v1/assets/{assetId}:
+    patch:
+      summary: 更新资产提示词、绑定图、主/辅图角色或状态
+      parameters:
+        - name: assetId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 更新成功
+    delete:
+      summary: 删除资产
+      parameters:
+        - name: assetId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 已删除
+  /api/v1/assets/{assetId}/generate:
+    post:
+      summary: 入队资产图 AI 生成任务（不覆盖旧图，自动写入 asset_versions）
+      parameters:
+        - name: assetId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "202":
+          description: 任务已入队
+  /api/v1/assets/{assetId}/edit:
+    post:
+      summary: 基于底图与多参考图调用 /v1/images/edits 生成新资产版本（锁脸变体/改构图）
+      parameters:
+        - name: assetId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "202":
+          description: 改图任务已入队
+  /api/v1/assets/{assetId}/versions/{versionId}/select:
+    post:
+      summary: 切换资产当前采用版本（v1..vN 无损回退或对比切换）
+      parameters:
+        - name: assetId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: versionId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 已切换
+  /api/v1/assets/{assetId}/ai-prompt:
+    post:
+      summary: 入队 LLM 资产美术提示词扩写任务
+      parameters:
+        - name: assetId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "202":
+          description: 任务已入队
+  /api/v1/assets/{assetId}/status:
+    post:
+      summary: 人工采纳/驳回/归档资产状态
+      parameters:
+        - name: assetId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 更新成功
+  /api/v1/projects/{id}/voices/audit:
+    get:
+      summary: 执行「首个说话片段」音色沉淀完整性审计
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: VoiceLifecycleAudit
+  /api/v1/projects/{id}/voices/cut:
+    post:
+      summary: 从首个说话片段视频抽取并裁切 16kHz 单声道 WAV 音色模板
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "202":
+          description: 裁切任务已入队
+  /api/v1/voices/{voiceId}/status:
+    post:
+      summary: 更新音色模板采用状态
+      parameters:
+        - name: voiceId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 更新成功
+  /api/v1/projects/{id}/ai-breakdown:
+    post:
+      summary: 调用可配置 LLM 将剧本自动拆解为资产与分镜片段
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "202":
+          description: 拆解任务已入队
+  /api/v1/projects/{id}/clips:
+    post:
+      summary: 创建分镜片段（支持绑定资产、音色与首尾帧接续）
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "201":
+          description: 创建成功
+  /api/v1/clips/{clipId}:
+    patch:
+      summary: 更新分镜提示词、台词、素材引用或参数
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 更新成功
+    delete:
+      summary: 删除分镜片段
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 已删除
+  /api/v1/clips/{clipId}/preflight:
+    post:
+      summary: 执行 MiniMax H3 13 组提示词离线预检、标签编译与费用估算
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: PreflightReport
+  /api/v1/clips/{clipId}/ai-prompt:
+    post:
+      summary: 入队 LLM H3 导演提示词精修任务
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "202":
+          description: 任务已入队
+  /api/v1/clips/{clipId}/generate-video:
+    post:
+      summary: 强制通过预检并创建新 Take（a1..aN，支持 r2v/i2v/flf、步数/LoRA/seed）入队生成
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "202":
+          description: 任务与 Take 已入队
+  /api/v1/clips/{clipId}/subshot:
+    post:
+      summary: 从母片段拆出独立子镜头（如 Clip00004W，默认 FLF 首尾帧模式）
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: 子镜头创建成功
+  /api/v1/clips/{clipId}/generate-frame:
+    post:
+      summary: 调用生图/多图编辑接口生成并绑定片段严格首帧或尾帧（FL2VA 尾帧默认以首帧为底图）
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "202":
+          description: 锚点帧任务已入队
+  /api/v1/clips/{clipId}/takes/{takeId}/select:
+    post:
+      summary: 选定指定 Take 为片段当前采用版并同步真实尾帧
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: takeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 已选定
+  /api/v1/clips/{clipId}/takes/{takeId}/cancel:
+    post:
+      summary: 撤销排队中或运行中的 Take（ComfyUI 渠道自动调用 /queue delete 或 /interrupt）
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: takeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 已撤单
+  /api/v1/clips/{clipId}/takes/{takeId}/recheck:
+    post:
+      summary: 重跑黑帧/冻帧/LUFS/首帧 SSIM 自动质检并生成 4×2 抽帧大拼板
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: takeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 质检报告与拼板已更新
+  /api/v1/lessons:
+    get:
+      summary: 查询全局跨作品实战经验库（支持按分类与等级筛选）
+      responses:
+        "200":
+          description: 经验列表
+    post:
+      summary: 新增实战经验条目（自动注入后续 AI 拆解与写词上下文）
+      responses:
+        "201":
+          description: 创建成功
+  /api/v1/episodes/{epId}/export-bundle:
+    get:
+      summary: 导出选片剪辑素材包 ZIP（含全部选中 Take 的 MP4、manifest.json 与 timeline_notes.md）
+      parameters:
+        - name: epId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: application/zip
+  /api/v1/clips/{clipId}/generate-narration:
+    post:
+      summary: 入队旁白 TTS 生成任务
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "202":
+          description: 任务已入队
+  /api/v1/clips/{clipId}/asr-check:
+    post:
+      summary: 入队成片 ASR 语音时间戳对齐与幽灵乱语检测任务
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "202":
+          description: 任务已入队
+  /api/v1/clips/{clipId}/status:
+    post:
+      summary: 采纳或驳回视频片段（采纳时校验音色沉淀或尾帧锁）
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 更新成功
+  /api/v1/projects/{id}/reviews/decide:
+    post:
+      summary: 批量提交导演审核决策（写入不可篡改哈希链 review_decisions）
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 决策已记录
+  /api/v1/projects/{id}/budgets:
+    post:
+      summary: 创建预算控制批次
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "201":
+          description: 创建成功
+  /api/v1/budgets/{batchId}:
+    patch:
+      summary: 更新预算上限或状态
+      parameters:
+        - name: batchId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 更新成功
+  /api/v1/projects/{id}/tasks:
+    get:
+      summary: 查询生成任务队列、状态、预算预占及未知态人工对账标记
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 任务列表
+  /api/v1/tasks/{taskId}/reconcile:
+    post:
+      summary: 对 UNKNOWN_SUBMIT 任务进行人工对账（回填上游 taskId 恢复轮询或退款关闭）
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 对账完成
+  /api/v1/tasks/{taskId}/cancel:
+    post:
+      summary: 取消排队中任务并退还预占预算
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 已取消
+  /api/v1/projects/{id}/ledger:
+    get:
+      summary: 查询作品费用与积分台账明细
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 台账列表
+  /api/v1/projects/{id}/audit:
+    get:
+      summary: 查询作品不可变操作审计日志
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 审计事件列表
+  /api/v1/media/upload:
+    post:
+      summary: 上传图片/音频/视频媒体文件至私有 OSS 并登记 media_objects
+      responses:
+        "201":
+          description: MediaObject
+  /api/v1/media/{mediaId}:
+    get:
+      summary: 经管理员鉴权代理读取私有 OSS 媒体（支持 HTTP Range 拖拽播放）
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 完整媒体流
+        "206":
+          description: Partial Content
+  /api/v1/music:
+    get:
+      summary: 列出已授权背景音乐曲库
+      responses:
+        "200":
+          description: 曲库列表
+    post:
+      summary: 新增已授权背景音乐（必须填写 licenseType）
+      responses:
+        "201":
+          description: 创建成功
+  /api/v1/music/{musicId}:
+    patch:
+      summary: 更新曲库标签与授权信息
+      parameters:
+        - name: musicId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 更新成功
+    delete:
+      summary: 删除背景音乐记录
+      parameters:
+        - name: musicId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 已删除
+  /api/v1/episodes/{epId}/assemble:
+    post:
+      summary: 入队分集 FFmpeg 成片合集任务（两遍 -14 LUFS 响度归一化 + 全帧解码核验）
+      parameters:
+        - name: epId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "202":
+          description: 合成任务已入队
+  /api/v1/projects/{id}/renders:
+    get:
+      summary: 查询成片渲染历史与 FFprobe 质量检验报告
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: 渲染记录列表
+  /mcp:
+    post:
+      summary: Nex MCP v1 Streamable HTTP 端点（支持 mcp_list / projects_list / project_get / clip_preflight）
+      security:
+        - mcpBearer: []
+        - nexUserSession: []
+      responses:
+        "200":
+          description: MCP JSON-RPC / SSE 响应
+components:
+  parameters:
+    ID:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  securitySchemes:
+    nexUserSession:
+      type: apiKey
+      in: cookie
+      name: user_session
+      description: 需通过 user.nexorai.com.cn 实时校验且 role=admin；写操作另需 X-CSRF-Token 头
+    mcpBearer:
+      type: http
+      scheme: bearer
+      description: Nex MCP 网关配置的 MCP_BEARER_TOKEN

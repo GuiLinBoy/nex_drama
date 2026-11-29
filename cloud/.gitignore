@@ -1,0 +1,28 @@
+# Environments & secrets
+.env
+.env.*
+!.env.example
+
+# Go builds & test artifacts
+server/bin/
+server/coverage.out
+*.exe
+
+# Node & frontend
+web/node_modules/
+web/dist/
+web/.vite/
+
+# Local dev media storage
+/data/
+/storage/
+/tmp/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local TypeScript build info
+*.tsbuildinfo
