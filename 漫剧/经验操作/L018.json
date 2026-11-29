@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L018",
+  "kind": "pitfall-add",
+  "source": "社区：方知微 X 长文《MiniMax H3 单段多硬切深度实测》（2026-11-28，x.com/superfang119/status/2126705259137695976）",
+  "confirm": "用户 2026-11-29：看完文章评估后说\"这个也加上，刚那个成片我自己剪辑就行了\"（把文章里可用的做法连同对白技巧一并写入）",
+  "evidence": "作者单卡 RTX PRO 6000 + 本地 ComfyUI 实测，每组 1 次、数据自报；本工作台尚未复现",
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "43",
+    "before": null,
+    "after": "| 43 | 用 MiniMaxH3AddGuide 在片中任意帧钉一张图（frame_idx 可为负数，从片尾倒数） | 社区实测：中间锚点在 +1 帧内硬切到位；ComfyUI 0.46 已有该节点 | 需要中途锁定画面时串联 AddGuide；采样器 latent_image 仍连上游 latent（AddGuide 只输出 CONDITIONING，连错报 400）；对嘴镜头第 0 帧的 AddGuide 只连 audio 和 audio_vae、不连 image，否则人物被钉成木偶；能否接在全参考节点后面（同时保留人物参考）待测 | 作者单卡 RTX PRO 6000 + 本地 ComfyUI 实测，每组 1 次、数据自报；本工作台尚未复现 | 观察（1 次） |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "2236d11c3fd0cae71ed1eb3801f1bb63d831098189e6402a940ca2db8e8633fa",
+      "after_hash": "7d1c584cb3a2a4e6510ff58d1fed2db31922a0d4a589d980ec954cf076e22690",
+      "edits": [
+        {
+          "offset": 8638,
+          "before": "",
+          "after": "| 43 | 用 MiniMaxH3AddGuide 在片中任意帧钉一张图（frame_idx 可为负数，从片尾倒数） | 社区实测：中间锚点在 +1 帧内硬切到位；ComfyUI 0.46 已有该节点 | 需要中途锁定画面时串联 AddGuide；采样器 latent_image 仍连上游 latent（AddGuide 只输出 CONDITIONING，连错报 400）；对嘴镜头第 0 帧的 AddGuide 只连 audio 和 audio_vae、不连 image，否则人物被钉成木偶；能否接在全参考节点后面（同时保留人物参考）待测 | 作者单卡 RTX PRO 6000 + 本地 ComfyUI 实测，每组 1 次、数据自报；本工作台尚未复现 | 观察（1 次） |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "6e3c1b5fb3a40c9067b0c15d319b18ba6f0e947687d0a302240809679ea2962d",
+      "after_hash": "39a334dae48c155005799f0dfd51c78ffb0ebe6d9ef262982624a9f160b6c333",
+      "edits": [
+        {
+          "offset": 4217,
+          "before": "",
+          "after": "| L018 | 2026-11-29 | 社区：方知微 X 长文《MiniMax H3 单段多硬切深度实测》（2026-11-28，x.com/superfang119/status/2126705259137695976） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑表新增 #43：用 MiniMaxH3AddGuide 在片中任意帧钉一张图（frame_idx 可为负数，从片尾倒数） | 观察 | 用户 2026-11-29：看完文章评估后说\"这个也加上，刚那个成片我自己剪辑就行了\"（把文章里可用的做法连同对白技巧一并写入） | 见经验操作/L018.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}

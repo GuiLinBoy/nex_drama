@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L015",
+  "kind": "pitfall-add",
+  "source": "社区：方知微 X 长文《MiniMax H3 单段多硬切深度实测》（2026-11-28，x.com/superfang119/status/2126705259137695976）",
+  "confirm": "用户 2026-11-29：看完文章评估后说\"这个也加上，刚那个成片我自己剪辑就行了\"（把文章里可用的做法连同对白技巧一并写入）",
+  "evidence": "作者单卡 RTX PRO 6000 + 本地 ComfyUI 实测，每组 1 次、数据自报；本工作台尚未复现",
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "40",
+    "before": null,
+    "after": "| 40 | 4 步蒸馏跑超过 4.5 秒、含硬切的段落：切点不准、多出插镜 | 社区说法：4 步蒸馏只适合约 2 秒的单镜；本工作台见过同类现象（九月的麦浪 Clip00007 多出约 1 秒插镜，Clip00004 写 5.00 秒实切 4.71 秒），因果未验证 | 超过 4.5 秒且含 2 次以上硬切的段落，A/B 试 pika flex ref2va LoRA（6 步）或 fl2v turbo 8 步 LoRA（Comfy-Org/MiniMax-H3 仓库已有）；耗时约增加 50%–100% | 作者单卡 RTX PRO 6000 + 本地 ComfyUI 实测，每组 1 次、数据自报；本工作台尚未复现 | 观察（1 次） |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "4a10fecff16499926e7d12bc2a8e53f433d258b0653045a91b8a9c4a10c3b7de",
+      "after_hash": "9a59c1e91e341614bfa17165138ea419a5f2f07b60ac19cfbd06f2e9fce957e7",
+      "edits": [
+        {
+          "offset": 7728,
+          "before": "",
+          "after": "| 40 | 4 步蒸馏跑超过 4.5 秒、含硬切的段落：切点不准、多出插镜 | 社区说法：4 步蒸馏只适合约 2 秒的单镜；本工作台见过同类现象（九月的麦浪 Clip00007 多出约 1 秒插镜，Clip00004 写 5.00 秒实切 4.71 秒），因果未验证 | 超过 4.5 秒且含 2 次以上硬切的段落，A/B 试 pika flex ref2va LoRA（6 步）或 fl2v turbo 8 步 LoRA（Comfy-Org/MiniMax-H3 仓库已有）；耗时约增加 50%–100% | 作者单卡 RTX PRO 6000 + 本地 ComfyUI 实测，每组 1 次、数据自报；本工作台尚未复现 | 观察（1 次） |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "915e9b73b9cd9dee241aa6b53e6183354a77b6c5ddf70baff689a4fc66fbf032",
+      "after_hash": "8c94418fc51c8eba08e2b89aca75984b11c82e489ecd87eba80bdc0606acdc3a",
+      "edits": [
+        {
+          "offset": 3321,
+          "before": "",
+          "after": "| L015 | 2026-11-29 | 社区：方知微 X 长文《MiniMax H3 单段多硬切深度实测》（2026-11-28，x.com/superfang119/status/2126705259137695976） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑表新增 #40：4 步蒸馏跑超过 4.5 秒、含硬切的段落：切点不准、多出插镜 | 观察 | 用户 2026-11-29：看完文章评估后说\"这个也加上，刚那个成片我自己剪辑就行了\"（把文章里可用的做法连同对白技巧一并写入） | 见经验操作/L015.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L025",
+  "kind": "pitfall-update",
+  "source": "社区：方知微 X 长文《MiniMax H3 单段多硬切深度实测》（2026-11-28，x.com/superfang119/status/2126705259137695976）",
+  "confirm": "用户 2026-11-29：看完文章评估后说\"这个也加上，刚那个成片我自己剪辑就行了\"（把文章里可用的做法连同对白技巧一并写入）",
+  "evidence": null,
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "31",
+    "before": "| 31 | 否定描述无效甚至起反作用：\"没有天线\"画出旋翼状大天线，\"坡顶没有战车\"反而冒出一排 | 推测：否定句里的名词仍被当成要画的内容 | 只写正面描述（\"坡顶线干干净净\"等）；要排除的东西从参考图或首帧里拿掉 | Clip00004 首批 a1（天线变旋翼）；第 2–4 版坡顶战车 | 观察（2 次） |",
+    "after": "| 31 | 否定描述无效甚至起反作用：\"没有天线\"画出旋翼状大天线，\"坡顶没有战车\"反而冒出一排 | 推测：否定句里的名词仍被当成要画的内容 | 只写正面描述（\"坡顶线干干净净\"等）；要排除的东西从参考图或首帧里拿掉 | Clip00004 首批 a1（天线变旋翼）；第 2–4 版坡顶战车 | 观察（2 次；社区独立佐证：写 no music 反而出音乐） |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "4161ba74c7db476add6f65ea586160608d1e6dec8aa9cae5893cdf2149b757f5",
+      "after_hash": "ec26541aa2961a560d431d0951adbd186ce54240f481f5916a7e3d0311e33ecf",
+      "edits": [
+        {
+          "offset": 6458,
+          "before": "",
+          "after": "；社区独立佐证：写 no music 反而出音乐"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "08a7d7a00a7db9fed7dcd04fee0f192656a13f724bc689f7e49de86295354b52",
+      "after_hash": "8f9a16fdd0fec4028dbc6bfc8b5aa9d1f2444d3830633faf0d635b786bc1a4c7",
+      "edits": [
+        {
+          "offset": 6290,
+          "before": "",
+          "after": "| L025 | 2026-11-29 | 社区：方知微 X 长文《MiniMax H3 单段多硬切深度实测》（2026-11-28，x.com/superfang119/status/2126705259137695976） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑 #31 状态：观察（2 次） → 观察（2 次；社区独立佐证：写 no music 反而出音乐） | 状态更新 | 用户 2026-11-29：看完文章评估后说\"这个也加上，刚那个成片我自己剪辑就行了\"（把文章里可用的做法连同对白技巧一并写入） | 见经验操作/L025.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}

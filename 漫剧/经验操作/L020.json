@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L020",
+  "kind": "pitfall-update",
+  "source": "社区：方知微 X 长文《MiniMax H3 单段多硬切深度实测》（2026-11-28，x.com/superfang119/status/2126705259137695976）",
+  "confirm": "用户 2026-11-29：看完文章评估后说\"这个也加上，刚那个成片我自己剪辑就行了\"（把文章里可用的做法连同对白技巧一并写入）",
+  "evidence": null,
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "40",
+    "before": "| 40 | 4 步蒸馏跑超过 4.5 秒、含硬切的段落：切点不准、多出插镜 | 社区说法：4 步蒸馏只适合约 2 秒的单镜；本工作台见过同类现象（九月的麦浪 Clip00007 多出约 1 秒插镜，Clip00004 写 5.00 秒实切 4.71 秒），因果未验证 | 超过 4.5 秒且含 2 次以上硬切的段落，A/B 试 pika flex ref2va LoRA（6 步）或 fl2v turbo 8 步 LoRA（Comfy-Org/MiniMax-H3 仓库已有）；耗时约增加 50%–100% | 作者单卡 RTX PRO 6000 + 本地 ComfyUI 实测，每组 1 次、数据自报；本工作台尚未复现 | 观察（1 次） |",
+    "after": "| 40 | 4 步蒸馏跑超过 4.5 秒、含硬切的段落：切点不准、多出插镜 | 社区说法：4 步蒸馏只适合约 2 秒的单镜；本工作台见过同类现象（九月的麦浪 Clip00007 多出约 1 秒插镜，Clip00004 写 5.00 秒实切 4.71 秒），因果未验证 | 超过 4.5 秒且含 2 次以上硬切的段落，A/B 试 pika flex ref2va LoRA（6 步）或 fl2v turbo 8 步 LoRA（Comfy-Org/MiniMax-H3 仓库已有）；耗时约增加 50%–100% | 作者单卡 RTX PRO 6000 + 本地 ComfyUI 实测，每组 1 次、数据自报；本工作台尚未复现 | 待验证 |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "1bbb4ef6811a597ba0d90af9ae481fac1286605034dfcc692a71f6182565c8dd",
+      "after_hash": "1be66796391ff92a85e38969596f0d6256b41f7c34fb5b9322a600d532e7139e",
+      "edits": [
+        {
+          "offset": 8038,
+          "before": "观察（1 次）",
+          "after": "待验证"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "af31c4b781dfd6165dde82e6b9a79f38b691d2a787fb083c06ce789d2f8cb9f6",
+      "after_hash": "e4c399a4beead01925ccb172ac3dc4c29cf771f00b35d7c2da629e23985769d5",
+      "edits": [
+        {
+          "offset": 4828,
+          "before": "",
+          "after": "| L020 | 2026-11-29 | 社区：方知微 X 长文《MiniMax H3 单段多硬切深度实测》（2026-11-28，x.com/superfang119/status/2126705259137695976） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑 #40 状态：观察（1 次） → 待验证 | 状态更新 | 用户 2026-11-29：看完文章评估后说\"这个也加上，刚那个成片我自己剪辑就行了\"（把文章里可用的做法连同对白技巧一并写入） | 见经验操作/L020.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}

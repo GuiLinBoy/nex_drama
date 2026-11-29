@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L019",
+  "kind": "pitfall-update",
+  "source": "社区：方知微 X 长文《MiniMax H3 单段多硬切深度实测》（2026-11-28，x.com/superfang119/status/2126705259137695976）",
+  "confirm": "用户 2026-11-29：看完文章评估后说\"这个也加上，刚那个成片我自己剪辑就行了\"（把文章里可用的做法连同对白技巧一并写入）",
+  "evidence": null,
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "39",
+    "before": "| 39 | 768P 生成时写了胶片颗粒，超分后颗粒被放大成满屏干裂纹 | 超分模型把粗颗粒当纹理放大（社区实测） | 生成阶段只写干净通透的画面，不写胶片颗粒；颗粒在超分之后的母带阶段统一轻度叠加（同\"能后期做的不让模型做\"） | 作者单卡 RTX PRO 6000 + 本地 ComfyUI 实测，每组 1 次、数据自报；本工作台尚未复现 | 观察（1 次） |",
+    "after": "| 39 | 768P 生成时写了胶片颗粒，超分后颗粒被放大成满屏干裂纹 | 超分模型把粗颗粒当纹理放大（社区实测） | 生成阶段只写干净通透的画面，不写胶片颗粒；颗粒在超分之后的母带阶段统一轻度叠加（同\"能后期做的不让模型做\"） | 作者单卡 RTX PRO 6000 + 本地 ComfyUI 实测，每组 1 次、数据自报；本工作台尚未复现 | 待验证 |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "7d1c584cb3a2a4e6510ff58d1fed2db31922a0d4a589d980ec954cf076e22690",
+      "after_hash": "1bbb4ef6811a597ba0d90af9ae481fac1286605034dfcc692a71f6182565c8dd",
+      "edits": [
+        {
+          "offset": 7718,
+          "before": "观察（1 次）",
+          "after": "待验证"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "39a334dae48c155005799f0dfd51c78ffb0ebe6d9ef262982624a9f160b6c333",
+      "after_hash": "af31c4b781dfd6165dde82e6b9a79f38b691d2a787fb083c06ce789d2f8cb9f6",
+      "edits": [
+        {
+          "offset": 4541,
+          "before": "",
+          "after": "| L019 | 2026-11-29 | 社区：方知微 X 长文《MiniMax H3 单段多硬切深度实测》（2026-11-28，x.com/superfang119/status/2126705259137695976） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑 #39 状态：观察（1 次） → 待验证 | 状态更新 | 用户 2026-11-29：看完文章评估后说\"这个也加上，刚那个成片我自己剪辑就行了\"（把文章里可用的做法连同对白技巧一并写入） | 见经验操作/L019.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}

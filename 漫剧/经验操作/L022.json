@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "committed",
+  "date": "2026-11-29",
+  "id": "L022",
+  "kind": "pitfall-update",
+  "source": "社区：方知微 X 长文《MiniMax H3 单段多硬切深度实测》（2026-11-28，x.com/superfang119/status/2126705259137695976）",
+  "confirm": "用户 2026-11-29：看完文章评估后说\"这个也加上，刚那个成片我自己剪辑就行了\"（把文章里可用的做法连同对白技巧一并写入）",
+  "evidence": null,
+  "primary": {
+    "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+    "table": "pitfall",
+    "key": "42",
+    "before": "| 42 | 跨硬切时台词或歌声被切断；画外音、内心独白时角色乱张嘴 | 社区说法：切镜处默认断句；画外音没有锁定闭口 | 跨硬切续说、续唱用 <scenetrans>（社区说法，非官方文档）；画外音/内心独白在台词后紧跟 while his/her lips remain completely closed.（官方写法）。注意与 #23\"</d> 后紧跟的文字被念出来\"冲突，需统一验证后再定写法 | 作者单卡 RTX PRO 6000 + 本地 ComfyUI 实测，每组 1 次、数据自报；本工作台尚未复现 | 观察（1 次） |",
+    "after": "| 42 | 跨硬切时台词或歌声被切断；画外音、内心独白时角色乱张嘴 | 社区说法：切镜处默认断句；画外音没有锁定闭口 | 跨硬切续说、续唱用 <scenetrans>（社区说法，非官方文档）；画外音/内心独白在台词后紧跟 while his/her lips remain completely closed.（官方写法）。注意与 #23\"</d> 后紧跟的文字被念出来\"冲突，需统一验证后再定写法 | 作者单卡 RTX PRO 6000 + 本地 ComfyUI 实测，每组 1 次、数据自报；本工作台尚未复现 | 待验证 |"
+  },
+  "changes": [
+    {
+      "path": "短剧工具/skills/minimax-h3-video/references/pitfalls.md",
+      "before_hash": "71d95efdced8eea5c06406bffcc1e2a3c66bbea416bc3d67e868b9f90c0e6e65",
+      "after_hash": "b478dd18f79cc5a24f5d3286865f49cdd6da3bba56d4ec9e7a76c3680d0e3439",
+      "edits": [
+        {
+          "offset": 8616,
+          "before": "观察（1 次）",
+          "after": "待验证"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧\\短剧工具",
+        "head": null,
+        "clean": false
+      }
+    },
+    {
+      "path": "经验库.md",
+      "before_hash": "33d632d9335717ce46798ed7ee7787bf296bacd862882acfd763752328295431",
+      "after_hash": "103a355bce6fed644a8e7ba7e3d01439551124a5378c726850aeb3ff80181534",
+      "edits": [
+        {
+          "offset": 5402,
+          "before": "",
+          "after": "| L022 | 2026-11-29 | 社区：方知微 X 长文《MiniMax H3 单段多硬切深度实测》（2026-11-28，x.com/superfang119/status/2126705259137695976） | 短剧工具/skills/minimax-h3-video/references/pitfalls.md | 坑 #42 状态：观察（1 次） → 待验证 | 状态更新 | 用户 2026-11-29：看完文章评估后说\"这个也加上，刚那个成片我自己剪辑就行了\"（把文章里可用的做法连同对白技巧一并写入） | 见经验操作/L022.json |\n"
+        }
+      ],
+      "baseline": {
+        "repo": "D:\\ProgrammingProjects\\nex_drama\\short-drama-workbench\\漫剧",
+        "head": null,
+        "clean": false
+      }
+    }
+  ],
+  "registry_changes": []
+}
