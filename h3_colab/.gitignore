@@ -1,0 +1,10 @@
+# Generated media, run registries and logs stay local (videos are hundreds of MB).
+runs/
+*.log
+# Hand-made backups and scratch previews
+*.bak-*
+*.bak2-*
+restyle/z_*.jpg
+restyle/review_*.jpg
+# ComfyUI templates are re-fetched by vm_cpu_probe.py (15 MB)
+probe/templates/

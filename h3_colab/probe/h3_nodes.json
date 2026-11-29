@@ -1,0 +1,6768 @@
+{
+ "CLIPLoader": {
+  "input": {
+   "required": {
+    "clip_name": [
+     []
+    ],
+    "type": [
+     [
+      "stable_diffusion",
+      "stable_cascade",
+      "sd3",
+      "stable_audio",
+      "mochi",
+      "ltxv",
+      "pixart",
+      "cosmos",
+      "lumina2",
+      "wan",
+      "hidream",
+      "chroma",
+      "ace",
+      "omnigen2",
+      "qwen_image",
+      "hunyuan_image",
+      "flux2",
+      "ovis",
+      "longcat_image",
+      "cogvideox",
+      "lens",
+      "pixeldit",
+      "ideogram4",
+      "boogu",
+      "krea2",
+      "joyimage",
+      "mage",
+      "minimax",
+      "yue2",
+      "flux3",
+      "moss_image",
+      "fibo2",
+      "pan2"
+     ]
+    ]
+   },
+   "optional": {
+    "device": [
+     [
+      "default",
+      "cpu"
+     ],
+     {
+      "advanced": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip_name",
+    "type"
+   ],
+   "optional": [
+    "device"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CLIP"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "CLIP"
+  ],
+  "name": "CLIPLoader",
+  "display_name": "Load CLIP",
+  "description": "Recipes:\nsd: clip-l\nstable cascade: clip-g\nsd3: t5 xxl / clip-g / clip-l\nstable audio: t5 base\nmochi: t5 xxl\ncogvideox: t5 xxl (226-token padding)\ncosmos: old t5 xxl\nlumina2: gemma 2 2B\nwan: umt5 xxl\nhidream: llama-3.1 (Recommend) or t5\nomnigen2: qwen vl 2.5 3B\njoyimage: qwen3-vl 8B\nlens: gpt-oss-20b\npixeldit: gemma 2 2B elm\nminimax: MiniMax H3 Qwen3-VL or Music3 Qwen/RVQ\nflux3: qwen3-vl 4B\nfibo2: qwen3-vl 4B",
+  "python_module": "nodes",
+  "category": "model/loaders",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "search_aliases": []
+ },
+ "MiniMaxMusic3TextEncode": {
+  "input": {
+   "required": {
+    "clip": [
+     "CLIP",
+     {}
+    ],
+    "caption": [
+     "STRING",
+     {
+      "multiline": true,
+      "dynamicPrompts": true
+     }
+    ],
+    "lyrics": [
+     "STRING",
+     {
+      "multiline": true,
+      "dynamicPrompts": true
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "default": 0,
+      "min": 0,
+      "max": 18446744073709551615,
+      "control_after_generate": true
+     }
+    ],
+    "max_duration": [
+     "FLOAT",
+     {
+      "tooltip": "Maximum duration in seconds; the model can end the song earlier.",
+      "default": 120.0,
+      "min": 0.04,
+      "max": 360.0,
+      "step": 0.04
+     }
+    ],
+    "cfg_scale": [
+     "FLOAT",
+     {
+      "advanced": true,
+      "default": 1.5,
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "round": 0.01
+     }
+    ],
+    "top_k": [
+     "INT",
+     {
+      "advanced": true,
+      "default": 50,
+      "min": 1,
+      "max": 16384
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip",
+    "caption",
+    "lyrics",
+    "seed",
+    "max_duration",
+    "cfg_scale",
+    "top_k"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "FLOAT"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "CONDITIONING",
+   "seconds"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MiniMaxMusic3TextEncode",
+  "display_name": "MiniMax Music3 Text Encode",
+  "description": "Uses a MiniMax Music3 CLIP model to generate the acoustic conditioning sequence.",
+  "python_module": "comfy_extras.nodes_minimax_music",
+  "category": "model/conditioning/minimax music",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "EmptyMiniMaxMusic3LatentAudio": {
+  "input": {
+   "required": {
+    "seconds": [
+     "FLOAT",
+     {
+      "default": 120.0,
+      "min": 0.04,
+      "max": 360.0,
+      "step": 0.04
+     }
+    ],
+    "batch_size": [
+     "INT",
+     {
+      "default": 1,
+      "min": 1,
+      "max": 4096
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "seconds",
+    "batch_size"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "LATENT"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "EmptyMiniMaxMusic3LatentAudio",
+  "display_name": "Empty MiniMax Music3 Latent Audio",
+  "description": "Creates an empty MiniMax Music3 audio latent for the requested duration.",
+  "python_module": "comfy_extras.nodes_minimax_music",
+  "category": "model/latent/minimax music",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "EmptyMiniMaxH3LatentAV": {
+  "input": {
+   "required": {
+    "width": [
+     "INT",
+     {
+      "default": 1344,
+      "min": 32,
+      "max": 16384,
+      "step": 32
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "default": 768,
+      "min": 32,
+      "max": 16384,
+      "step": 32
+     }
+    ],
+    "length": [
+     "INT",
+     {
+      "tooltip": "Frame count at 24 fps, snapped up to the model's 17k+5 grid (124 = ~5s; trained range is ~124-362, longer is untested)",
+      "default": 124,
+      "min": 5,
+      "max": 3600,
+      "step": 17
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "width",
+    "height",
+    "length"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "LATENT"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "EmptyMiniMaxH3LatentAV",
+  "display_name": "Empty MiniMax H3 AV Latent",
+  "description": "Joint video+audio latent for MiniMax H3. Duration snaps to the model's 17k+5 frame grid at 24 fps.",
+  "python_module": "comfy_extras.nodes_minimax_h3",
+  "category": "model/latent/minimax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MiniMaxH3ImageToVideo": {
+  "input": {
+   "required": {
+    "clip": [
+     "CLIP",
+     {}
+    ],
+    "vae": [
+     "VAE",
+     {}
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "multiline": true,
+      "dynamicPrompts": true
+     }
+    ],
+    "width": [
+     "INT",
+     {
+      "default": 1344,
+      "min": 32,
+      "max": 16384,
+      "step": 32
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "default": 768,
+      "min": 32,
+      "max": 16384,
+      "step": 32
+     }
+    ],
+    "length": [
+     "INT",
+     {
+      "tooltip": "Frame count at 24 fps, snapped up to the model's 17k+5 grid (124 = ~5s; trained range is ~124-362, longer is untested)",
+      "default": 124,
+      "min": 5,
+      "max": 3600,
+      "step": 17
+     }
+    ]
+   },
+   "optional": {
+    "first_frame": [
+     "IMAGE",
+     {}
+    ],
+    "last_frame": [
+     "IMAGE",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip",
+    "vae",
+    "prompt",
+    "width",
+    "height",
+    "length"
+   ],
+   "optional": [
+    "first_frame",
+    "last_frame"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MiniMaxH3ImageToVideo",
+  "display_name": "MiniMax H3 Image to Video",
+  "description": "",
+  "python_module": "comfy_extras.nodes_minimax_h3",
+  "category": "model/conditioning/minimax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MiniMaxH3AddGuide": {
+  "input": {
+   "required": {
+    "positive": [
+     "CONDITIONING",
+     {}
+    ],
+    "latent": [
+     "LATENT",
+     {}
+    ],
+    "frame_idx": [
+     "INT",
+     {
+      "tooltip": "Frame index to anchor the image or the clip's first frame at. Negative values are counted from the end of the video.",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+     }
+    ]
+   },
+   "optional": {
+    "vae": [
+     "VAE",
+     {
+      "tooltip": "Video VAE, needed when an image is connected."
+     }
+    ],
+    "audio_vae": [
+     "VAE",
+     {
+      "tooltip": "Audio VAE, needed when an audio is connected."
+     }
+    ],
+    "image": [
+     "IMAGE",
+     {
+      "tooltip": "Image or video frames to anchor. Multi-frame batches are anchored as a clip and cropped down to the model's valid clip lengths: 5, 22, 39... (17k + 5) frames. Batches shorter than 5 frames use only the first image."
+     }
+    ],
+    "audio": [
+     "AUDIO",
+     {
+      "tooltip": "Soundtrack to anchor starting at the same frame index, cropped to the video's remaining duration."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "positive",
+    "latent",
+    "frame_idx"
+   ],
+   "optional": [
+    "vae",
+    "audio_vae",
+    "image",
+    "audio"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "positive"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MiniMaxH3AddGuide",
+  "display_name": "Add Guide for MiniMax H3",
+  "description": "Anchor an image, a short clip, audio, or a clip with its soundtrack at any frame of a MiniMax H3 video. Chain several nodes to anchor several frames.",
+  "python_module": "comfy_extras.nodes_minimax_h3",
+  "category": "model/conditioning/minimax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MiniMaxH3ReferenceToVideo": {
+  "input": {
+   "required": {
+    "clip": [
+     "CLIP",
+     {}
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "multiline": true,
+      "dynamicPrompts": true
+     }
+    ],
+    "width": [
+     "INT",
+     {
+      "default": 1344,
+      "min": 32,
+      "max": 16384,
+      "step": 32
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "default": 768,
+      "min": 32,
+      "max": 16384,
+      "step": 32
+     }
+    ],
+    "length": [
+     "INT",
+     {
+      "tooltip": "Frame count at 24 fps, (124 = ~5s, trained range is ~124-362)",
+      "default": 124,
+      "min": 5,
+      "max": 3600,
+      "step": 17
+     }
+    ],
+    "ref_image_size": [
+     "COMBO",
+     {
+      "tooltip": "Reference image sizing. 'match' scales each ref (down only, keeping aspect) to the generation's pixel area; 'max' uses the reference pipeline's 2048px short edge for best identity fidelity. Reference tokens ride through every sampling step, so 'max' can be several times slower.",
+      "default": "match",
+      "multiselect": false,
+      "options": [
+       "match",
+       "max"
+      ]
+     }
+    ]
+   },
+   "optional": {
+    "vae": [
+     "VAE",
+     {
+      "tooltip": "Video VAE. Without it reference images/videos only condition the text encoder."
+     }
+    ],
+    "audio_vae": [
+     "VAE",
+     {
+      "tooltip": "Audio VAE. Without it reference audio only conditions the text encoder."
+     }
+    ],
+    "ref_images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "ref_image": [
+          "IMAGE",
+          {
+           "tooltip": "Reference image (downscaled to 2048 short edge if larger, never upscaled)"
+          }
+         ]
+        }
+       },
+       "prefix": "ref_image_",
+       "min": 0,
+       "max": 9
+      }
+     }
+    ],
+    "ref_videos": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "ref_video": [
+          "IMAGE",
+          {
+           "tooltip": "Reference video frames at 24 fps (2-15s)"
+          }
+         ]
+        }
+       },
+       "prefix": "ref_video_",
+       "min": 0,
+       "max": 3
+      }
+     }
+    ],
+    "ref_video_audios": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "ref_video_audio": [
+          "AUDIO",
+          {
+           "tooltip": "Soundtrack of the same-numbered reference video"
+          }
+         ]
+        }
+       },
+       "prefix": "ref_video_audio_",
+       "min": 0,
+       "max": 3
+      }
+     }
+    ],
+    "ref_audios": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "ref_audio": [
+          "AUDIO",
+          {
+           "tooltip": "Standalone reference audio"
+          }
+         ]
+        }
+       },
+       "prefix": "ref_audio_",
+       "min": 0,
+       "max": 3
+      }
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip",
+    "prompt",
+    "width",
+    "height",
+    "length",
+    "ref_image_size"
+   ],
+   "optional": [
+    "vae",
+    "audio_vae",
+    "ref_images",
+    "ref_videos",
+    "ref_video_audios",
+    "ref_audios"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MiniMaxH3ReferenceToVideo",
+  "display_name": "MiniMax H3 Reference to Video",
+  "description": "<Picture i> / <Video k> / <Audio j> reference conditioning for MiniMax H3. Use the same tags when prompting.",
+  "python_module": "comfy_extras.nodes_minimax_h3",
+  "category": "model/conditioning/minimax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "ModelMergeMiniMaxH3": {
+  "input": {
+   "required": {
+    "model1": [
+     "MODEL",
+     {}
+    ],
+    "model2": [
+     "MODEL",
+     {}
+    ],
+    "video_patch_proj.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "audio_patch_proj.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "condition_proj.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "time_embedder.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "token_refiner.blocks.0.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "token_refiner.blocks.1.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "token_refiner.final_norm.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.0.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.1.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.2.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.3.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.4.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.5.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.6.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.7.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.8.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.9.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.10.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.11.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.12.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.13.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.14.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.15.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.16.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.17.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.18.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.19.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.20.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.21.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.22.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.23.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.24.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.25.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.26.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.27.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.28.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.29.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.30.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.31.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.32.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.33.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.34.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.35.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.36.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.37.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.38.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.39.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.40.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.41.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.42.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.43.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.44.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.45.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.46.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.47.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.48.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "blocks.49.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "final_layer.norm.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "final_layer.adaln_proj.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "final_layer.video_out.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "final_layer.audio_out.": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model1",
+    "model2",
+    "video_patch_proj.",
+    "audio_patch_proj.",
+    "condition_proj.",
+    "time_embedder.",
+    "token_refiner.blocks.0.",
+    "token_refiner.blocks.1.",
+    "token_refiner.final_norm.",
+    "blocks.0.",
+    "blocks.1.",
+    "blocks.2.",
+    "blocks.3.",
+    "blocks.4.",
+    "blocks.5.",
+    "blocks.6.",
+    "blocks.7.",
+    "blocks.8.",
+    "blocks.9.",
+    "blocks.10.",
+    "blocks.11.",
+    "blocks.12.",
+    "blocks.13.",
+    "blocks.14.",
+    "blocks.15.",
+    "blocks.16.",
+    "blocks.17.",
+    "blocks.18.",
+    "blocks.19.",
+    "blocks.20.",
+    "blocks.21.",
+    "blocks.22.",
+    "blocks.23.",
+    "blocks.24.",
+    "blocks.25.",
+    "blocks.26.",
+    "blocks.27.",
+    "blocks.28.",
+    "blocks.29.",
+    "blocks.30.",
+    "blocks.31.",
+    "blocks.32.",
+    "blocks.33.",
+    "blocks.34.",
+    "blocks.35.",
+    "blocks.36.",
+    "blocks.37.",
+    "blocks.38.",
+    "blocks.39.",
+    "blocks.40.",
+    "blocks.41.",
+    "blocks.42.",
+    "blocks.43.",
+    "blocks.44.",
+    "blocks.45.",
+    "blocks.46.",
+    "blocks.47.",
+    "blocks.48.",
+    "blocks.49.",
+    "final_layer.norm.",
+    "final_layer.adaln_proj.",
+    "final_layer.video_out.",
+    "final_layer.audio_out."
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "ModelMergeMiniMaxH3",
+  "display_name": "Model Merge MiniMax H3",
+  "description": "Merge two compatible MiniMax H3 models by component. Each ratio is the share of model1. Buffers are kept from model1.",
+  "python_module": "comfy_extras.nodes_minimax_h3",
+  "category": "model/merging/model specific",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MiniMaxH3SigmaShift": {
+  "input": {
+   "required": {
+    "model": [
+     "MODEL",
+     {}
+    ],
+    "shift_video": [
+     "FLOAT",
+     {
+      "default": 12.0,
+      "min": 0.01,
+      "max": 100.0,
+      "step": 0.01
+     }
+    ],
+    "shift_audio": [
+     "FLOAT",
+     {
+      "default": 3.0,
+      "min": 0.01,
+      "max": 100.0,
+      "step": 0.01
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "shift_video",
+    "shift_audio"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MiniMaxH3SigmaShift",
+  "display_name": "ModelSamplingMiniMaxH3",
+  "description": "Set the video/audio flow shifts.",
+  "python_module": "comfy_extras.nodes_minimax_h3",
+  "category": "model/patch/minimax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "sigma shift",
+   "minimax shift"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MiniMaxH3FunControlNetApply": {
+  "input": {
+   "required": {
+    "model": [
+     "MODEL",
+     {}
+    ],
+    "model_patch": [
+     "MODEL_PATCH",
+     {}
+    ],
+    "vae": [
+     "VAE",
+     {}
+    ],
+    "strength": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.01
+     }
+    ],
+    "start_percent": [
+     "FLOAT",
+     {
+      "advanced": true,
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.001
+     }
+    ],
+    "end_percent": [
+     "FLOAT",
+     {
+      "advanced": true,
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.001
+     }
+    ]
+   },
+   "optional": {
+    "control_video": [
+     "IMAGE",
+     {}
+    ],
+    "mask": [
+     "MASK",
+     {
+      "tooltip": "1 marks the regions to regenerate."
+     }
+    ],
+    "source_video": [
+     "IMAGE",
+     {
+      "tooltip": "Video behind the mask; only read when a mask is given."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "model_patch",
+    "vae",
+    "strength",
+    "start_percent",
+    "end_percent"
+   ],
+   "optional": [
+    "control_video",
+    "mask",
+    "source_video"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MiniMaxH3FunControlNetApply",
+  "display_name": "Apply MiniMax H3 Fun ControlNet",
+  "description": "Apply a MiniMax H3 Fun ControlNet to a text-to-video model as a model patch.",
+  "python_module": "comfy_extras.nodes_minimax_h3",
+  "category": "model/patch/minimax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "minimax controlnet",
+   "h3 controlnet",
+   "video inpaint controlnet"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MiniMaxH3LatentUpscaleWithModel": {
+  "input": {
+   "required": {
+    "model": [
+     "LATENT_UPSCALE_MODEL",
+     {}
+    ],
+    "samples": [
+     "LATENT",
+     {}
+    ],
+    "width": [
+     "INT",
+     {
+      "default": 2560,
+      "min": 32,
+      "max": 16384,
+      "step": 32
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "default": 1440,
+      "min": 32,
+      "max": 16384,
+      "step": 32
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "samples",
+    "width",
+    "height"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "LATENT"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MiniMaxH3LatentUpscaleWithModel",
+  "display_name": "MiniMax H3 Latent Upscale With Model",
+  "description": "Resizes the video of a MiniMax H3 latent with a latent upscale model; audio passes through unchanged.",
+  "python_module": "comfy_extras.nodes_minimax_h3",
+  "category": "model/latent/minimax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MiniMaxH3ImageConditioning": {
+  "input": {
+   "required": {
+    "clip": [
+     "CLIP",
+     {}
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "multiline": true,
+      "dynamicPrompts": true
+     }
+    ],
+    "width": [
+     "INT",
+     {
+      "tooltip": "0 uses the width of image_1 after its reference scaling, or 2048 without images. The model is tuned for 2048x2048 pixels of area",
+      "default": 0,
+      "min": 0,
+      "max": 16384,
+      "step": 32
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "tooltip": "0 uses the height of image_1 after its reference scaling, or 2048 without images.",
+      "default": 0,
+      "min": 0,
+      "max": 16384,
+      "step": 32
+     }
+    ]
+   },
+   "optional": {
+    "vae": [
+     "VAE",
+     {
+      "tooltip": "The MiniMax-H3-Image VAE. With it the pictures are also anchored as reference latents, without it they only condition the text encoder."
+     }
+    ],
+    "images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "image": [
+          "IMAGE",
+          {
+           "tooltip": "Reference picture, <Picture n> in the prompt; image_1 is the picture to edit."
+          }
+         ]
+        }
+       },
+       "prefix": "image_",
+       "min": 0,
+       "max": 100
+      }
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip",
+    "prompt",
+    "width",
+    "height"
+   ],
+   "optional": [
+    "vae",
+    "images"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MiniMaxH3ImageConditioning",
+  "display_name": "MiniMax H3 Image Conditioning",
+  "description": "Text-to-image, or with images an edit guided by them. The prompt refers to them as <Picture 1>, <Picture 2>, ...",
+  "python_module": "comfy_extras.nodes_minimax_h3",
+  "category": "model/conditioning/minimax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "PH3ImageConditioning": {
+  "input": {
+   "required": {
+    "clip": [
+     "CLIP",
+     {}
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "tooltip": "With images a short instruction gets \"Edit <Picture 1>. \" in front; an instruction that starts with \"Edit <Picture\" and an edit brief from the prompt upsampler are used as they are.",
+      "multiline": true,
+      "dynamicPrompts": true
+     }
+    ],
+    "width": [
+     "INT",
+     {
+      "tooltip": "0 uses the width of image_1 after scaling, or 2912 without images.",
+      "default": 0,
+      "min": 0,
+      "max": 16384,
+      "step": 32
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "tooltip": "0 uses the height of image_1 after scaling, or 2912 without images.",
+      "default": 0,
+      "min": 0,
+      "max": 16384,
+      "step": 32
+     }
+    ]
+   },
+   "optional": {
+    "vae": [
+     "VAE",
+     {
+      "tooltip": "The p-h3-image VAE. With it the pictures are also anchored as reference latents, without it they only condition the text encoder."
+     }
+    ],
+    "images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "image": [
+          "IMAGE",
+          {}
+         ]
+        }
+       },
+       "names": [
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4",
+        "image_5",
+        "image_6",
+        "image_7",
+        "image_8",
+        "image_9"
+       ],
+       "min": 0
+      }
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip",
+    "prompt",
+    "width",
+    "height"
+   ],
+   "optional": [
+    "vae",
+    "images"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "PH3ImageConditioning",
+  "display_name": "p-h3-image Conditioning",
+  "description": "Text-to-image, or with images an edit of image_1 with the others as references. The prompt refers to them as <Picture 1>, <Picture 2>, ... The model needs ModelSamplingMiniMaxH3 at 1.0/1.0.",
+  "python_module": "comfy_extras.nodes_minimax_h3",
+  "category": "model/conditioning/minimax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "LTXVConcatAVLatent": {
+  "input": {
+   "required": {
+    "video_latent": [
+     "LATENT",
+     {}
+    ],
+    "audio_latent": [
+     "LATENT",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "video_latent",
+    "audio_latent"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "LATENT"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "latent"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "LTXVConcatAVLatent",
+  "display_name": "Concat AV Latent",
+  "description": "Merge a video latent and an audio latent into a joint AV latent (any AV model, e.g. LTXV or MiniMax H3).",
+  "python_module": "comfy_extras.nodes_lt",
+  "category": "model/latent/ltxv",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "LTXVSeparateAVLatent": {
+  "input": {
+   "required": {
+    "av_latent": [
+     "LATENT",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "av_latent"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "LATENT",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "video_latent",
+   "audio_latent"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "LTXVSeparateAVLatent",
+  "display_name": "Separate AV Latent",
+  "description": "Split a joint AV latent into its video and audio latents (any AV model, e.g. LTXV or MiniMax H3).",
+  "python_module": "comfy_extras.nodes_lt",
+  "category": "model/latent/ltxv",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MiniMaxH3ContextWindows": {
+  "input": {
+   "required": {
+    "model": [
+     "MODEL",
+     {
+      "tooltip": "The model to apply context windows to during sampling."
+     }
+    ],
+    "context_length": [
+     "INT",
+     {
+      "tooltip": "The length of the context window in real frames. Must be 17*n + 5.",
+      "default": 124,
+      "min": 22,
+      "max": 16384,
+      "step": 17
+     }
+    ],
+    "context_overlap": [
+     "INT",
+     {
+      "tooltip": "The overlap of the context window in real frames. Must be 17*n + 5.",
+      "default": 39,
+      "min": 5,
+      "step": 17
+     }
+    ],
+    "fuse_method": [
+     "COMBO",
+     {
+      "tooltip": "The method to use to fuse the context windows.",
+      "default": "pyramid",
+      "multiselect": false,
+      "options": [
+       "pyramid",
+       "relative",
+       "flat",
+       "overlap-linear"
+      ]
+     }
+    ],
+    "freenoise": [
+     "BOOLEAN",
+     {
+      "tooltip": "Whether to apply FreeNoise noise shuffling, improves window blending.",
+      "advanced": true,
+      "default": true
+     }
+    ],
+    "split_conds_to_windows": [
+     "BOOLEAN",
+     {
+      "tooltip": "Whether to split multiple conditionings (created by ConditionCombine) to each window based on region index.",
+      "advanced": true,
+      "default": false
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "context_length",
+    "context_overlap",
+    "fuse_method",
+    "freenoise",
+    "split_conds_to_windows"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "output_tooltips": [
+   "The model with context windows applied during sampling."
+  ],
+  "output_matchtypes": null,
+  "name": "MiniMaxH3ContextWindows",
+  "display_name": "MiniMax H3 Context Windows",
+  "description": "Set context windows for MiniMax H3. Windows start on the model's 17-frame chunks to keep video and audio in sync.",
+  "python_module": "comfy_extras.nodes_context_windows",
+  "category": "model/patch/minimax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": true,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "BlockSparseAttention": {
+  "input": {
+   "required": {
+    "model": [
+     "MODEL",
+     {
+      "tooltip": "The model to patch."
+     }
+    ],
+    "selection": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "display_name": "method",
+      "tooltip": "Method used to choose key blocks for full token-level attention. sol-attn: Sparsifying Online Attention uses a training-free adaptive threshold for each attention head and query block. sla: Sparse-Linear Attention keeps a fixed percentage of the highest-scoring key blocks; use only with model weights trained for this pattern. vsa: Video Sparse Attention (FastVideo) uses 3D video-cube tiling and a learned coarse attention branch; requires FastH3 model weights.",
+      "options": [
+       {
+        "key": "sol-attn",
+        "inputs": {
+         "required": {
+          "tau": [
+           "FLOAT",
+           {
+            "tooltip": "Threshold in score-distribution sigmas. Higher is sparser: 1.0 keeps ~16% of key blocks exact, 1.5 ~7%, 2.0 ~2.7%.",
+            "default": 1.3,
+            "min": 0.0,
+            "max": 4.0,
+            "step": 0.05
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "sla",
+        "inputs": {
+         "required": {
+          "keep_percent": [
+           "FLOAT",
+           {
+            "tooltip": "Percent of key blocks each query block keeps exactly (sinks and the diagonal ride on top). The selection SLA-style LoRAs are distilled against; without such a LoRA higher is closer to dense.",
+            "default": 10.0,
+            "min": 0.5,
+            "max": 95.0,
+            "step": 0.5
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "vsa",
+        "inputs": {
+         "required": {
+          "keep_percent": [
+           "FLOAT",
+           {
+            "tooltip": "Percent of video cubes each query cube keeps; FastH3-VSA checkpoints are trained at 10. Uses the model's to_gate_compress layers for the coarse branch when present.",
+            "default": 10.0,
+            "min": 0.5,
+            "max": 95.0,
+            "step": 0.5
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "start_percent": [
+     "FLOAT",
+     {
+      "tooltip": "Percentage point when sparse attention begins. Before this point, attention stays dense.",
+      "default": 0.2,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "end_percent": [
+     "FLOAT",
+     {
+      "tooltip": "Percentage point when sparse attention ends. After this point, attention returns to dense.",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "dense_blocks": [
+     "STRING",
+     {
+      "tooltip": "Transformer blocks that always run dense, e.g. '0, 1, 47-49'.",
+      "advanced": true,
+      "default": "",
+      "multiline": false
+     }
+    ],
+    "min_tokens": [
+     "INT",
+     {
+      "tooltip": "Sequences shorter than this stay dense.",
+      "advanced": true,
+      "default": 12288,
+      "min": 0,
+      "max": 1048576,
+      "step": 512
+     }
+    ],
+    "extra_tokens": [
+     "INT",
+     {
+      "tooltip": "Extra top-scoring tokens each query block attends beyond its selected blocks. Closer to dense for more attention time; 256 recommended, 0 disables. Ignored for VSA.",
+      "advanced": true,
+      "default": 256,
+      "min": 0,
+      "max": 256,
+      "step": 64
+     }
+    ],
+    "sink_conditioning": [
+     "COMBO",
+     {
+      "tooltip": "MiniMax-H3 only. exact_kv: every query attends the packed text/audio/reference rows exactly (~3% cost). exact_kv_and_rows: additionally runs the target-audio query rows dense (keeps generated audio intact).",
+      "advanced": true,
+      "default": "exact_kv_and_rows",
+      "multiselect": false,
+      "options": [
+       "exact_kv",
+       "exact_kv_and_rows",
+       "off"
+      ]
+     }
+    ],
+    "verbose": [
+     "BOOLEAN",
+     {
+      "tooltip": "Logs whether each attention shape used sparse attention or why it stayed dense.",
+      "advanced": true,
+      "default": false
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "selection",
+    "start_percent",
+    "end_percent",
+    "dense_blocks",
+    "min_tokens",
+    "extra_tokens",
+    "sink_conditioning",
+    "verbose"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "model"
+  ],
+  "output_tooltips": [
+   "The model with block-sparse attention applied."
+  ],
+  "output_matchtypes": null,
+  "name": "BlockSparseAttention",
+  "display_name": "Model Sparse Attention",
+  "description": "Applies block-sparse attention to eligible model attention layers, reducing compute for long sequences. The speed gain grows with sequence length since short sequences are usually faster dense. Outside the start/end_percent, dense_blocks and under min_tokens, the model uses the dense model attention backend. Use the node Model Attention Backend to select that fallback.",
+  "python_module": "comfy_extras.nodes_sparse_attention",
+  "category": "model/patch",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": true,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "Block Sparse Attention"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "ComfyCloudMiniMaxH3TextToVideoNode": {
+  "input": {
+   "required": {
+    "prompt": [
+     "STRING",
+     {
+      "default": "",
+      "socketless": false,
+      "multiline": true
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "default": 42,
+      "socketless": false,
+      "min": 0,
+      "max": 18446744073709551615,
+      "control_after_generate": true
+     }
+    ],
+    "aspect_ratio": [
+     "COMBO",
+     {
+      "default": "16:9",
+      "socketless": false,
+      "multiselect": false,
+      "options": [
+       "1:1",
+       "3:4",
+       "2:3",
+       "3:2",
+       "4:3",
+       "16:9",
+       "9:16",
+       "21:9"
+      ]
+     }
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "tooltip": "Frame size budget. 720p costs roughly twice the GPU-seconds of 480p.",
+      "advanced": false,
+      "default": "480p",
+      "socketless": false,
+      "multiselect": false,
+      "options": [
+       "480p",
+       "720p"
+      ]
+     }
+    ],
+    "duration_seconds": [
+     "INT",
+     {
+      "tooltip": "Length in seconds. The pipeline quantises to 17-frame steps at 24fps, so the clip lands within about two thirds of a second of this.",
+      "default": 5,
+      "socketless": false,
+      "min": 5,
+      "max": 15,
+      "display": "slider"
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "prompt",
+    "seed",
+    "aspect_ratio",
+    "resolution",
+    "duration_seconds"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "ComfyCloudMiniMaxH3TextToVideoNode",
+  "display_name": "Comfy Cloud MiniMax H3 Text to Video [BETA]",
+  "description": "BETA. The Comfy Cloud node set is still changing: options may be added or removed, and a workflow may be retired. Generates a video with a matching soundtrack from a text prompt, using MiniMax H3. Picture and audio come out of the same pass rather than being dubbed on afterwards. Runs on a Comfy Cloud GPU, billed by how long it runs at $0.001295/GPU-second (0.27 credits). Paid in credits, no Cloud subscription required.",
+  "python_module": "comfy_api_nodes.nodes_comfy_cloud",
+  "category": "comfy cloud/video",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.001295,\"format\":{\"suffix\":\"/GPU-second\",\"approximate\":true}}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "ComfyCloudMiniMaxH3FirstLastFrameToVideoNode": {
+  "input": {
+   "required": {
+    "first_frame": [
+     "IMAGE",
+     {}
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "default": "",
+      "socketless": false,
+      "multiline": true
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "default": 42,
+      "socketless": false,
+      "min": 0,
+      "max": 18446744073709551615,
+      "control_after_generate": true
+     }
+    ],
+    "aspect_ratio": [
+     "COMBO",
+     {
+      "default": "1:1",
+      "socketless": false,
+      "multiselect": false,
+      "options": [
+       "1:1",
+       "3:4",
+       "2:3",
+       "3:2",
+       "4:3",
+       "16:9",
+       "9:16",
+       "21:9"
+      ]
+     }
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "tooltip": "Frame size budget. 720p costs roughly twice the GPU-seconds of 480p.",
+      "advanced": false,
+      "default": "480p",
+      "socketless": false,
+      "multiselect": false,
+      "options": [
+       "480p",
+       "720p"
+      ]
+     }
+    ],
+    "duration_seconds": [
+     "INT",
+     {
+      "tooltip": "Length in seconds. The pipeline quantises to 17-frame steps at 24fps, so the clip lands within about two thirds of a second of this.",
+      "default": 5,
+      "socketless": false,
+      "min": 5,
+      "max": 15,
+      "display": "slider"
+     }
+    ]
+   },
+   "optional": {
+    "last_frame": [
+     "IMAGE",
+     {}
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "first_frame",
+    "prompt",
+    "seed",
+    "aspect_ratio",
+    "resolution",
+    "duration_seconds"
+   ],
+   "optional": [
+    "last_frame"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "ComfyCloudMiniMaxH3FirstLastFrameToVideoNode",
+  "display_name": "Comfy Cloud MiniMax H3 First-Last Frame to Video [BETA]",
+  "description": "BETA. The Comfy Cloud node set is still changing: options may be added or removed, and a workflow may be retired. Generates the motion between two keyframes, with a matching soundtrack, using MiniMax H3. Give it the opening and closing frames and the model fills in the shot between them. The last frame is optional: leave it out and the motion runs away from the first frame instead. Runs on a Comfy Cloud GPU, billed by how long it runs at $0.001295/GPU-second (0.27 credits). Paid in credits, no Cloud subscription required.",
+  "python_module": "comfy_api_nodes.nodes_comfy_cloud",
+  "category": "comfy cloud/video",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.001295,\"format\":{\"suffix\":\"/GPU-second\",\"approximate\":true}}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "ComfyCloudMiniMaxH3ImageToVideoNode": {
+  "input": {
+   "required": {
+    "first_frame": [
+     "IMAGE",
+     {}
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "default": "",
+      "socketless": false,
+      "multiline": true
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "default": 42,
+      "socketless": false,
+      "min": 0,
+      "max": 18446744073709551615,
+      "control_after_generate": true
+     }
+    ],
+    "aspect_ratio": [
+     "COMBO",
+     {
+      "default": "1:1",
+      "socketless": false,
+      "multiselect": false,
+      "options": [
+       "1:1",
+       "3:4",
+       "2:3",
+       "3:2",
+       "4:3",
+       "16:9",
+       "9:16",
+       "21:9"
+      ]
+     }
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "tooltip": "Frame size budget. 720p costs roughly twice the GPU-seconds of 480p.",
+      "advanced": false,
+      "default": "480p",
+      "socketless": false,
+      "multiselect": false,
+      "options": [
+       "480p",
+       "720p"
+      ]
+     }
+    ],
+    "duration_seconds": [
+     "INT",
+     {
+      "tooltip": "Length in seconds. The pipeline quantises to 17-frame steps at 24fps, so the clip lands within about two thirds of a second of this.",
+      "default": 5,
+      "socketless": false,
+      "min": 5,
+      "max": 15,
+      "display": "slider"
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "first_frame",
+    "prompt",
+    "seed",
+    "aspect_ratio",
+    "resolution",
+    "duration_seconds"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "ComfyCloudMiniMaxH3ImageToVideoNode",
+  "display_name": "Comfy Cloud MiniMax H3 Image to Video [BETA]",
+  "description": "BETA. The Comfy Cloud node set is still changing: options may be added or removed, and a workflow may be retired. Animates a still into a video with a matching soundtrack, using MiniMax H3. Feed it a clip's closing frame and it continues the sequence, so chaining several builds a longer shot. Runs on a Comfy Cloud GPU, billed by how long it runs at $0.001295/GPU-second (0.27 credits). Paid in credits, no Cloud subscription required.",
+  "python_module": "comfy_api_nodes.nodes_comfy_cloud",
+  "category": "comfy cloud/video",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.001295,\"format\":{\"suffix\":\"/GPU-second\",\"approximate\":true}}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "ComfyCloudMiniMaxMusic3TextToAudioNode": {
+  "input": {
+   "required": {
+    "prompt": [
+     "STRING",
+     {
+      "default": "",
+      "socketless": false,
+      "multiline": true
+     }
+    ],
+    "lyrics": [
+     "STRING",
+     {
+      "tooltip": "Words to sing. Leave empty for an instrumental.",
+      "default": "",
+      "socketless": false,
+      "multiline": true
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "default": 42,
+      "socketless": false,
+      "min": 0,
+      "max": 9223372036854775807,
+      "control_after_generate": true
+     }
+    ],
+    "max_duration": [
+     "FLOAT",
+     {
+      "tooltip": "Longest the track may run. The model can end the song earlier.",
+      "default": 120.0,
+      "socketless": false,
+      "min": 0.04,
+      "max": 360.0,
+      "step": 0.04
+     }
+    ],
+    "audio_quality": [
+     "COMBO",
+     {
+      "tooltip": "mp3 bitrate. V0 is variable and the highest quality of the three.",
+      "default": "V0",
+      "socketless": false,
+      "multiselect": false,
+      "options": [
+       "V0",
+       "128k",
+       "320k"
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "prompt",
+    "lyrics",
+    "seed",
+    "max_duration",
+    "audio_quality"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "AUDIO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "AUDIO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "ComfyCloudMiniMaxMusic3TextToAudioNode",
+  "display_name": "Comfy Cloud MiniMax Music 3 Text to Audio [BETA]",
+  "description": "BETA. The Comfy Cloud node set is still changing: options may be added or removed, and a workflow may be retired. Generates a full song from a description with MiniMax Music 3. The prompt carries the style, instrumentation and mood; lyrics are sung rather than described, and an empty lyric leaves the track instrumental. Runs on a Comfy Cloud GPU, billed by how long it runs at $0.001295/GPU-second (0.27 credits). Paid in credits, no Cloud subscription required.",
+  "python_module": "comfy_api_nodes.nodes_comfy_cloud",
+  "category": "comfy cloud/audio",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.001295,\"format\":{\"suffix\":\"/GPU-second\",\"approximate\":true}}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "CreatifyBorealH3VideoNode": {
+  "input": {
+   "required": {
+    "prompt": [
+     "STRING",
+     {
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "default": "768p",
+      "multiselect": false,
+      "options": [
+       "768p",
+       "1088p",
+       "2k"
+      ]
+     }
+    ],
+    "aspect_ratio": [
+     "COMBO",
+     {
+      "tooltip": "Used without a first frame. With a first frame keep auto: the video follows the frame's ratio.",
+      "default": "auto",
+      "multiselect": false,
+      "options": [
+       "auto",
+       "16:9",
+       "9:16",
+       "1:1",
+       "4:3",
+       "3:4"
+      ]
+     }
+    ],
+    "duration": [
+     "INT",
+     {
+      "tooltip": "At 2k the maximum is 14 seconds.",
+      "default": 5,
+      "min": 1,
+      "max": 15
+     }
+    ],
+    "prompt_enhancement": [
+     "COMBO",
+     {
+      "tooltip": "auto and ads rewrite the prompt for a video ad and can add spoken lines; general rewrites it for any other video; none renders the prompt as written.",
+      "default": "auto",
+      "multiselect": false,
+      "options": [
+       "auto",
+       "ads",
+       "general",
+       "none"
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run. Creatify picks its own randomness: with prompt_enhancement none the same inputs give the same video.",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true
+     }
+    ]
+   },
+   "optional": {
+    "first_frame": [
+     "IMAGE",
+     {}
+    ],
+    "last_frame": [
+     "IMAGE",
+     {
+      "tooltip": "Needs a first frame."
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "prompt",
+    "resolution",
+    "aspect_ratio",
+    "duration",
+    "prompt_enhancement",
+    "seed"
+   ],
+   "optional": [
+    "first_frame",
+    "last_frame"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "CreatifyBorealH3VideoNode",
+  "display_name": "Creatify Boreal-H3 Video",
+  "description": "Creatify Boreal-H3, Creatify's post-trained H3 model built for video ads. Generate video with sound from text, optionally starting from a first frame and ending on a last frame.",
+  "python_module": "comfy_api_nodes.nodes_creatify",
+  "category": "partner/video/Creatify",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "duration",
+      "type": "INT"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $rate := $lookup({\"768p\": 13, \"1088p\": 27, \"2k\": 53}, widgets.resolution);\n                  {\"type\":\"usd\",\"usd\": $ceil($rate * widgets.duration / 50) * 0.0572}\n                )\n                "
+  },
+  "search_aliases": [
+   "boreal",
+   "h3",
+   "text to video",
+   "image to video",
+   "first last frame"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "CreatifyBorealH3ReferenceVideoNode": {
+  "input": {
+   "required": {
+    "prompt": [
+     "STRING",
+     {
+      "tooltip": "Refer to references as @Image1, @Video1, @Audio1.",
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "default": "768p",
+      "multiselect": false,
+      "options": [
+       "768p",
+       "1088p",
+       "2k"
+      ]
+     }
+    ],
+    "aspect_ratio": [
+     "COMBO",
+     {
+      "tooltip": "auto follows the first reference image, otherwise the first reference video.",
+      "default": "auto",
+      "multiselect": false,
+      "options": [
+       "auto",
+       "16:9",
+       "9:16",
+       "1:1",
+       "4:3",
+       "3:4"
+      ]
+     }
+    ],
+    "duration": [
+     "INT",
+     {
+      "tooltip": "At 2k the maximum is 14 seconds.",
+      "default": 5,
+      "min": 1,
+      "max": 15
+     }
+    ],
+    "prompt_enhancement": [
+     "COMBO",
+     {
+      "tooltip": "auto and ads rewrite the prompt for a video ad and can add spoken lines; general rewrites it for any other video; none renders the prompt as written.",
+      "default": "auto",
+      "multiselect": false,
+      "options": [
+       "auto",
+       "ads",
+       "general",
+       "none"
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run. Creatify picks its own randomness: with prompt_enhancement none the same inputs give the same video.",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true
+     }
+    ]
+   },
+   "optional": {
+    "reference_images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "tooltip": "Up to 9 images, referred to in the prompt as @Image1..@Image9 in connection order. At least one image or video is required, 12 references at most in total.",
+      "template": {
+       "input": {
+        "required": {
+         "reference_image": [
+          "IMAGE",
+          {}
+         ]
+        }
+       },
+       "names": [
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4",
+        "image_5",
+        "image_6",
+        "image_7",
+        "image_8",
+        "image_9"
+       ],
+       "min": 0
+      }
+     }
+    ],
+    "reference_videos": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "tooltip": "Up to 3 videos of at least 1 second, referred to as @Video1..@Video3. Billed for at most 15 seconds of video in total. Their sound is reused when the prompt asks to continue it; a new line in the prompt replaces it.",
+      "template": {
+       "input": {
+        "required": {
+         "reference_video": [
+          "VIDEO",
+          {}
+         ]
+        }
+       },
+       "names": [
+        "video_1",
+        "video_2",
+        "video_3"
+       ],
+       "min": 0
+      }
+     }
+    ],
+    "reference_audios": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "tooltip": "Up to 3 clips, referred to as @Audio1..@Audio3. Speech guides the voice, not the words; instrumental music can become the soundtrack.",
+      "template": {
+       "input": {
+        "required": {
+         "reference_audio": [
+          "AUDIO",
+          {}
+         ]
+        }
+       },
+       "names": [
+        "audio_1",
+        "audio_2",
+        "audio_3"
+       ],
+       "min": 0
+      }
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "prompt",
+    "resolution",
+    "aspect_ratio",
+    "duration",
+    "prompt_enhancement",
+    "seed"
+   ],
+   "optional": [
+    "reference_images",
+    "reference_videos",
+    "reference_audios"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "CreatifyBorealH3ReferenceVideoNode",
+  "display_name": "Creatify Boreal-H3 Reference to Video",
+  "description": "Creatify Boreal-H3, Creatify's post-trained H3 model built for video ads. Generate video with sound guided by reference images, videos and audio.",
+  "python_module": "comfy_api_nodes.nodes_creatify",
+  "category": "partner/video/Creatify",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "duration",
+      "type": "INT"
+     }
+    ],
+    "inputs": [],
+    "input_groups": [
+     "reference_images",
+     "reference_videos"
+    ]
+   },
+   "expr": "\n                (\n                  $res := widgets.resolution;\n                  $imgsRaw := $lookup(inputGroups, \"reference_images\");\n                  $vidsRaw := $lookup(inputGroups, \"reference_videos\");\n                  $imgs := $imgsRaw ? $imgsRaw : 0;\n                  $vids := $vidsRaw ? $vidsRaw : 0;\n                  $vrate := $res = \"768p\" ? 40 : 60;\n                  $base := $lookup({\"768p\": 13, \"1088p\": 27, \"2k\": 53}, $res) * widgets.duration\n                    + 20 * $max([0, $imgs - 5]);\n                  $vids > 0\n                    ? {\"type\":\"range_usd\",\n                       \"min_usd\": $ceil(($base + $vrate * $vids) / 50) * 0.0572,\n                       \"max_usd\": $ceil(($base + $vrate * 15) / 50) * 0.0572,\n                       \"format\":{\"approximate\": true}}\n                    : {\"type\":\"usd\",\"usd\": $ceil($base / 50) * 0.0572}\n                )\n                "
+  },
+  "search_aliases": [
+   "boreal",
+   "h3",
+   "reference to video",
+   "reference video",
+   "motion transfer"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxTextToVideoNode": {
+  "input": {
+   "required": {
+    "prompt_text": [
+     "STRING",
+     {
+      "tooltip": "Text prompt to guide the video generation",
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "model": [
+     "COMBO",
+     {
+      "tooltip": "Model to use for video generation",
+      "default": "T2V-01",
+      "multiselect": false,
+      "options": [
+       "T2V-01",
+       "T2V-01-Director"
+      ]
+     }
+    ]
+   },
+   "optional": {
+    "seed": [
+     "INT",
+     {
+      "tooltip": "The random seed used for creating the noise.",
+      "default": 0,
+      "min": 0,
+      "max": 18446744073709551615,
+      "step": 1,
+      "control_after_generate": true
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "prompt_text",
+    "model"
+   ],
+   "optional": [
+    "seed"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxTextToVideoNode",
+  "display_name": "MiniMax Text to Video",
+  "description": "Generates videos synchronously based on a prompt, and optional parameters.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.43}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxImageToVideoNode": {
+  "input": {
+   "required": {
+    "image": [
+     "IMAGE",
+     {
+      "tooltip": "Image to use as first frame of video generation"
+     }
+    ],
+    "prompt_text": [
+     "STRING",
+     {
+      "tooltip": "Text prompt to guide the video generation",
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "model": [
+     "COMBO",
+     {
+      "tooltip": "Model to use for video generation",
+      "default": "I2V-01",
+      "multiselect": false,
+      "options": [
+       "I2V-01-Director",
+       "I2V-01",
+       "I2V-01-live"
+      ]
+     }
+    ]
+   },
+   "optional": {
+    "seed": [
+     "INT",
+     {
+      "tooltip": "The random seed used for creating the noise.",
+      "default": 0,
+      "min": 0,
+      "max": 18446744073709551615,
+      "step": 1,
+      "control_after_generate": true
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "image",
+    "prompt_text",
+    "model"
+   ],
+   "optional": [
+    "seed"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxImageToVideoNode",
+  "display_name": "MiniMax Image to Video",
+  "description": "Generates videos synchronously based on an image and prompt, and optional parameters.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.43}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxHailuoVideoNode": {
+  "input": {
+   "required": {
+    "prompt_text": [
+     "STRING",
+     {
+      "tooltip": "Text prompt to guide the video generation.",
+      "default": "",
+      "multiline": true
+     }
+    ]
+   },
+   "optional": {
+    "seed": [
+     "INT",
+     {
+      "tooltip": "The random seed used for creating the noise.",
+      "default": 0,
+      "min": 0,
+      "max": 18446744073709551615,
+      "step": 1,
+      "control_after_generate": true
+     }
+    ],
+    "first_frame_image": [
+     "IMAGE",
+     {
+      "tooltip": "Optional image to use as the first frame to generate a video."
+     }
+    ],
+    "prompt_optimizer": [
+     "BOOLEAN",
+     {
+      "tooltip": "Optimize prompt to improve generation quality when needed.",
+      "default": true
+     }
+    ],
+    "duration": [
+     "COMBO",
+     {
+      "tooltip": "The length of the output video in seconds.",
+      "default": 6,
+      "multiselect": false,
+      "options": [
+       6,
+       10
+      ]
+     }
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "tooltip": "The dimensions of the video display. 1080p is 1920x1080, 768p is 1366x768.",
+      "default": "768P",
+      "multiselect": false,
+      "options": [
+       "768P",
+       "1080P"
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "prompt_text"
+   ],
+   "optional": [
+    "seed",
+    "first_frame_image",
+    "prompt_optimizer",
+    "duration",
+    "resolution"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxHailuoVideoNode",
+  "display_name": "MiniMax Hailuo 02 Video",
+  "description": "Generates videos from prompt, with optional start frame using the MiniMax Hailuo-02 model.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "duration",
+      "type": "COMBO"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $prices := {\n                    \"768p\": {\"6\": 0.28, \"10\": 0.56},\n                    \"1080p\": {\"6\": 0.49}\n                  };\n                  $resPrices := $lookup($prices, $lowercase(widgets.resolution));\n                  $price := $lookup($resPrices, $string(widgets.duration));\n                  {\"type\":\"usd\",\"usd\": $price ? $price : 0.43}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxHailuo03TextToVideoNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Model to use for video generation.",
+      "options": [
+       {
+        "key": "MiniMax H3",
+        "inputs": {
+         "required": {
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "Text prompt for video generation.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "tooltip": "Resolution of the output video.",
+            "multiselect": false,
+            "options": [
+             "768P",
+             "2K"
+            ]
+           }
+          ],
+          "ratio": [
+           "COMBO",
+           {
+            "tooltip": "Aspect ratio of the output video.",
+            "default": "16:9",
+            "multiselect": false,
+            "options": [
+             "16:9",
+             "4:3",
+             "1:1",
+             "3:4",
+             "9:16",
+             "21:9"
+            ]
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "tooltip": "Duration of the output video in seconds (4-15).",
+            "default": 5,
+            "min": 4,
+            "max": 15,
+            "step": 1,
+            "display": "slider"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "MiniMax H3 Max",
+        "inputs": {
+         "required": {
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "Text prompt for video generation.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "tooltip": "Resolution of the output video.",
+            "default": "768P",
+            "multiselect": false,
+            "options": [
+             "480P",
+             "768P"
+            ]
+           }
+          ],
+          "ratio": [
+           "COMBO",
+           {
+            "tooltip": "Aspect ratio of the output video.",
+            "default": "16:9",
+            "multiselect": false,
+            "options": [
+             "16:9",
+             "4:3",
+             "1:1",
+             "3:4",
+             "9:16",
+             "21:9"
+            ]
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "tooltip": "Duration of the output video in seconds (5-15).",
+            "default": 5,
+            "min": 5,
+            "max": 15,
+            "step": 1,
+            "display": "slider"
+           }
+          ],
+          "prompt_expansion_mode": [
+           "COMBO",
+           {
+            "tooltip": "How much effort is spent rewriting the prompt before generation.",
+            "default": "balanced",
+            "multiselect": false,
+            "options": [
+             "balanced",
+             "quality"
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "MiniMax H3 Max Turbo",
+        "inputs": {
+         "required": {
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "Text prompt for video generation.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "tooltip": "Resolution of the output video.",
+            "default": "768P",
+            "multiselect": false,
+            "options": [
+             "480P",
+             "768P"
+            ]
+           }
+          ],
+          "ratio": [
+           "COMBO",
+           {
+            "tooltip": "Aspect ratio of the output video.",
+            "default": "16:9",
+            "multiselect": false,
+            "options": [
+             "16:9",
+             "4:3",
+             "1:1",
+             "3:4",
+             "9:16",
+             "21:9"
+            ]
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "tooltip": "Duration of the output video in seconds (5-15).",
+            "default": 5,
+            "min": 5,
+            "max": 15,
+            "step": 1,
+            "display": "slider"
+           }
+          ],
+          "prompt_expansion_mode": [
+           "COMBO",
+           {
+            "tooltip": "How much effort is spent rewriting the prompt before generation.",
+            "default": "balanced",
+            "multiselect": false,
+            "options": [
+             "balanced",
+             "quality"
+            ]
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Random seed. The same request with the same seed gives similar, but not guaranteed identical, results.",
+      "default": 42,
+      "min": 0,
+      "max": 4294967295,
+      "step": 1,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ],
+    "watermark": [
+     "BOOLEAN",
+     {
+      "tooltip": "Whether to add an AIGC watermark to the video.",
+      "advanced": true,
+      "default": false
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "seed",
+    "watermark"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxHailuo03TextToVideoNode",
+  "display_name": "MiniMax H3 Text to Video",
+  "description": "Generate video from a text prompt using the MiniMax H3 models.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model",
+      "type": "COMFY_DYNAMICCOMBO_V3"
+     },
+     {
+      "name": "model.resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "model.duration",
+      "type": "INT"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $dur := $lookup(widgets, \"model.duration\");\n                  $res := $lookup(widgets, \"model.resolution\");\n                  $model := $lookup(widgets, \"model\");\n                  $rate := $model = \"minimax h3 max turbo\"\n                    ? ($res = \"480p\" ? 0.03575 : 0.0572)\n                    : $model = \"minimax h3 max\"\n                      ? ($res = \"480p\" ? 0.0715 : 0.1144)\n                      : ($res = \"768p\" ? 0.1287 : 0.1859);\n                  {\"type\": \"usd\", \"usd\": $dur * $rate}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxHailuo03FirstLastFrameNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Model to use for video generation.",
+      "options": [
+       {
+        "key": "MiniMax H3",
+        "inputs": {
+         "required": {
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "Text prompt for video generation.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "tooltip": "Resolution of the output video.",
+            "multiselect": false,
+            "options": [
+             "768P",
+             "2K"
+            ]
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "tooltip": "Duration of the output video in seconds (4-15).",
+            "default": 5,
+            "min": 4,
+            "max": 15,
+            "step": 1,
+            "display": "slider"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "MiniMax H3 Max",
+        "inputs": {
+         "required": {
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "Text prompt for video generation.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "tooltip": "Resolution of the output video.",
+            "default": "768P",
+            "multiselect": false,
+            "options": [
+             "480P",
+             "768P"
+            ]
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "tooltip": "Duration of the output video in seconds (5-15).",
+            "default": 5,
+            "min": 5,
+            "max": 15,
+            "step": 1,
+            "display": "slider"
+           }
+          ],
+          "prompt_expansion_mode": [
+           "COMBO",
+           {
+            "tooltip": "How much effort is spent rewriting the prompt before generation.",
+            "default": "balanced",
+            "multiselect": false,
+            "options": [
+             "balanced",
+             "quality"
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "MiniMax H3 Max Turbo",
+        "inputs": {
+         "required": {
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "Text prompt for video generation.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "tooltip": "Resolution of the output video.",
+            "default": "768P",
+            "multiselect": false,
+            "options": [
+             "480P",
+             "768P"
+            ]
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "tooltip": "Duration of the output video in seconds (5-15).",
+            "default": 5,
+            "min": 5,
+            "max": 15,
+            "step": 1,
+            "display": "slider"
+           }
+          ],
+          "prompt_expansion_mode": [
+           "COMBO",
+           {
+            "tooltip": "How much effort is spent rewriting the prompt before generation.",
+            "default": "balanced",
+            "multiselect": false,
+            "options": [
+             "balanced",
+             "quality"
+            ]
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "first_frame": [
+     "IMAGE",
+     {
+      "tooltip": "First frame image for the video."
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Random seed. The same request with the same seed gives similar, but not guaranteed identical, results.",
+      "default": 42,
+      "min": 0,
+      "max": 4294967295,
+      "step": 1,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ],
+    "watermark": [
+     "BOOLEAN",
+     {
+      "tooltip": "Whether to add an AIGC watermark to the video.",
+      "advanced": true,
+      "default": false
+     }
+    ]
+   },
+   "optional": {
+    "last_frame": [
+     "IMAGE",
+     {
+      "tooltip": "Optional last frame image for the video."
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "first_frame",
+    "seed",
+    "watermark"
+   ],
+   "optional": [
+    "last_frame"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxHailuo03FirstLastFrameNode",
+  "display_name": "MiniMax H3 First-Last-Frame to Video",
+  "description": "Generate video from a first frame image and an optional last frame image using the MiniMax H3 models. The aspect ratio of the video follows the supplied images.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model",
+      "type": "COMFY_DYNAMICCOMBO_V3"
+     },
+     {
+      "name": "model.resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "model.duration",
+      "type": "INT"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $dur := $lookup(widgets, \"model.duration\");\n                  $res := $lookup(widgets, \"model.resolution\");\n                  $model := $lookup(widgets, \"model\");\n                  $rate := $model = \"minimax h3 max turbo\"\n                    ? ($res = \"480p\" ? 0.03575 : 0.0572)\n                    : $model = \"minimax h3 max\"\n                      ? ($res = \"480p\" ? 0.0715 : 0.1144)\n                      : ($res = \"768p\" ? 0.1287 : 0.1859);\n                  {\"type\": \"usd\", \"usd\": $dur * $rate}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxHailuo03ReferenceNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Model to use for video generation.",
+      "options": [
+       {
+        "key": "MiniMax H3",
+        "inputs": {
+         "required": {
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "Text prompt for video generation.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "tooltip": "Resolution of the output video.",
+            "multiselect": false,
+            "options": [
+             "768P",
+             "2K"
+            ]
+           }
+          ],
+          "ratio": [
+           "COMBO",
+           {
+            "tooltip": "Aspect ratio of the output video.",
+            "default": "adaptive",
+            "multiselect": false,
+            "options": [
+             "adaptive",
+             "16:9",
+             "4:3",
+             "1:1",
+             "3:4",
+             "9:16",
+             "21:9"
+            ]
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "tooltip": "Duration of the output video in seconds (4-15).",
+            "default": 5,
+            "min": 4,
+            "max": 15,
+            "step": 1,
+            "display": "slider"
+           }
+          ],
+          "reference_images": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Subject or style reference images, referred to in the prompt as @Image1..@Image9 in connection order. Up to 9 images.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_image": [
+                "IMAGE",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "image_1",
+              "image_2",
+              "image_3",
+              "image_4",
+              "image_5",
+              "image_6",
+              "image_7",
+              "image_8",
+              "image_9"
+             ],
+             "min": 0
+            }
+           }
+          ],
+          "reference_videos": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Motion or scene reference videos, referred to in the prompt as @Video1..@Video3 in connection order. Up to 3 videos, 2-15 seconds each, 15 seconds in total.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_video": [
+                "VIDEO",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "video_1",
+              "video_2",
+              "video_3"
+             ],
+             "min": 0
+            }
+           }
+          ],
+          "reference_audios": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Audio references, referred to in the prompt as @Audio1..@Audio3 in connection order. Up to 3 clips, 2-15 seconds each, 15 seconds in total. Cannot be used without a reference image or video.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_audio": [
+                "AUDIO",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "audio_1",
+              "audio_2",
+              "audio_3"
+             ],
+             "min": 0
+            }
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "MiniMax H3 Max",
+        "inputs": {
+         "required": {
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "Text prompt for video generation.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "tooltip": "Resolution of the output video.",
+            "default": "768P",
+            "multiselect": false,
+            "options": [
+             "480P",
+             "768P"
+            ]
+           }
+          ],
+          "ratio": [
+           "COMBO",
+           {
+            "tooltip": "Aspect ratio of the output video.",
+            "default": "adaptive",
+            "multiselect": false,
+            "options": [
+             "adaptive",
+             "16:9",
+             "4:3",
+             "1:1",
+             "3:4",
+             "9:16",
+             "21:9"
+            ]
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "tooltip": "Duration of the output video in seconds (5-15).",
+            "default": 5,
+            "min": 5,
+            "max": 15,
+            "step": 1,
+            "display": "slider"
+           }
+          ],
+          "prompt_expansion_mode": [
+           "COMBO",
+           {
+            "tooltip": "How much effort is spent rewriting the prompt before generation.",
+            "default": "balanced",
+            "multiselect": false,
+            "options": [
+             "balanced",
+             "quality"
+            ]
+           }
+          ],
+          "reference_detail": [
+           "COMBO",
+           {
+            "tooltip": "Detail level at which reference images are sent. 'high' sends them at the largest size the model uses (up to a 2048 pixel short side); 'standard' downsizes them to at most 2048x1024 to reduce the reference cost.",
+            "default": "standard",
+            "multiselect": false,
+            "options": [
+             "high",
+             "standard"
+            ]
+           }
+          ],
+          "reference_images": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Subject or style reference images, referred to in the prompt as @Image1..@Image9 in connection order. Up to 9 images.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_image": [
+                "IMAGE",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "image_1",
+              "image_2",
+              "image_3",
+              "image_4",
+              "image_5",
+              "image_6",
+              "image_7",
+              "image_8",
+              "image_9"
+             ],
+             "min": 0
+            }
+           }
+          ],
+          "reference_videos": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Motion or scene reference videos, referred to in the prompt as @Video1..@Video3 in connection order. Up to 3 videos, 2-15 seconds each, 15 seconds in total.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_video": [
+                "VIDEO",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "video_1",
+              "video_2",
+              "video_3"
+             ],
+             "min": 0
+            }
+           }
+          ],
+          "reference_audios": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Audio references, referred to in the prompt as @Audio1..@Audio3 in connection order. Up to 3 clips, 2-15 seconds each, 15 seconds in total. Cannot be used without a reference image or video.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_audio": [
+                "AUDIO",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "audio_1",
+              "audio_2",
+              "audio_3"
+             ],
+             "min": 0
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Random seed. The same request with the same seed gives similar, but not guaranteed identical, results.",
+      "default": 42,
+      "min": 0,
+      "max": 4294967295,
+      "step": 1,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ],
+    "watermark": [
+     "BOOLEAN",
+     {
+      "tooltip": "Whether to add an AIGC watermark to the video.",
+      "advanced": true,
+      "default": false
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "seed",
+    "watermark"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxHailuo03ReferenceNode",
+  "display_name": "MiniMax H3 Reference to Video",
+  "description": "Generate video conditioned on reference images, videos, and audio using the MiniMax H3 models. Refer to the references in the prompt by their order: @Image1, @Image2, @Video1, @Audio1, and so on.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model",
+      "type": "COMFY_DYNAMICCOMBO_V3"
+     },
+     {
+      "name": "model.resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "model.duration",
+      "type": "INT"
+     },
+     {
+      "name": "model.reference_detail",
+      "type": "COMBO"
+     }
+    ],
+    "inputs": [],
+    "input_groups": [
+     "model.reference_images",
+     "model.reference_videos",
+     "model.reference_audios"
+    ]
+   },
+   "expr": "\n                (\n                  $dur := $lookup(widgets, \"model.duration\");\n                  $res := $lookup(widgets, \"model.resolution\");\n                  $imgsRaw := $lookup(inputGroups, \"model.reference_images\");\n                  $imgs := $imgsRaw ? $imgsRaw : 0;\n                  $vidsRaw := $lookup(inputGroups, \"model.reference_videos\");\n                  $vids := $vidsRaw ? $vidsRaw : 0;\n                  $audsRaw := $lookup(inputGroups, \"model.reference_audios\");\n                  $auds := $audsRaw ? $audsRaw : 0;\n                  $lookup(widgets, \"model\") = \"minimax h3 max\"\n                    ? (\n                        $unitRate := $res = \"480p\" ? 1 : 1.6;\n                        $frameTokens := $res = \"480p\" ? 390 : 1008;\n                        $base := $dur * $unitRate;\n                        $minTokens := $imgs * 576 + $vids * 12 * $frameTokens + $auds * 160;\n                        $capFrames := $vids * (7 * $dur + 2);\n                        $maxFrames := $capFrames > 265 ? 265 : $capFrames;\n                        $imgMax := $lookup(widgets, \"model.reference_detail\") = \"standard\" ? 2560 : 10240;\n                        $maxTokens := $imgs * $imgMax + $maxFrames * $frameTokens + ($auds > 0 ? 1200 : 0);\n                        $minUnits := $base + ($minTokens > 4096 ? ($minTokens - 4096) * 0.0004 : 0);\n                        $maxUnits := $base + ($maxTokens > 4096 ? ($maxTokens - 4096) * 0.0004 : 0);\n                        $minUnits = $maxUnits\n                          ? {\"type\": \"usd\", \"usd\": $base * 0.0715}\n                          : {\"type\": \"range_usd\", \"min_usd\": $minUnits * 0.0715, \"max_usd\": $maxUnits * 0.0715,\n                             \"format\": {\"approximate\": true}}\n                      )\n                    : (\n                        $rate := $res = \"768p\" ? 0.1287 : 0.1859;\n                        $base := $dur * $rate + ($imgs > 5 ? ($imgs - 5) * 0.0572 : 0);\n                        $vids > 0\n                          ? {\"type\": \"range_usd\", \"min_usd\": $base + $vids * 2 * $rate,\n                             \"max_usd\": $base + 15 * $rate, \"format\": {\"approximate\": true}}\n                          : {\"type\": \"usd\", \"usd\": $base}\n                      )\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxHailuo03ContextIRNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Model to use for prompt enhancement.",
+      "options": [
+       {
+        "key": "MiniMax H3",
+        "inputs": {
+         "required": {
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "Description of the video you intend to generate.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "tooltip": "Duration of the video you intend to generate, in seconds (4-15).",
+            "default": 5,
+            "min": 4,
+            "max": 15,
+            "step": 1,
+            "display": "slider"
+           }
+          ],
+          "ratio": [
+           "COMBO",
+           {
+            "tooltip": "Aspect ratio of the video you intend to generate. 'adaptive' requires at least one image, video, or audio input.",
+            "default": "adaptive",
+            "multiselect": false,
+            "options": [
+             "adaptive",
+             "16:9",
+             "4:3",
+             "1:1",
+             "3:4",
+             "9:16",
+             "21:9"
+            ]
+           }
+          ],
+          "reference_images": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Subject or style reference images, referred to in the prompt as 'Image 1'..'Image 9' in connection order. Up to 9 images.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_image": [
+                "IMAGE",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "image_1",
+              "image_2",
+              "image_3",
+              "image_4",
+              "image_5",
+              "image_6",
+              "image_7",
+              "image_8",
+              "image_9"
+             ],
+             "min": 0
+            }
+           }
+          ],
+          "reference_videos": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Motion or scene reference videos, referred to in the prompt as 'Video 1'..'Video 3' in connection order. Up to 3 videos, 2-15 seconds each, 15 seconds in total.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_video": [
+                "VIDEO",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "video_1",
+              "video_2",
+              "video_3"
+             ],
+             "min": 0
+            }
+           }
+          ],
+          "reference_audios": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Audio references, referred to in the prompt as 'Audio 1'..'Audio 3' in connection order. Up to 3 clips, 2-15 seconds each, 15 seconds in total. Cannot be used without a reference image or video.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_audio": [
+                "AUDIO",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "audio_1",
+              "audio_2",
+              "audio_3"
+             ],
+             "min": 0
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "optional": {
+    "first_frame": [
+     "IMAGE",
+     {
+      "tooltip": "First frame of the video you intend to generate. Cannot be combined with reference media."
+     }
+    ],
+    "last_frame": [
+     "IMAGE",
+     {
+      "tooltip": "Last frame of the video you intend to generate. Cannot be combined with reference media."
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model"
+   ],
+   "optional": [
+    "first_frame",
+    "last_frame"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "STRING"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxHailuo03ContextIRNode",
+  "display_name": "MiniMax H3 Context IR (Prompt Enhancer)",
+  "description": "Analyze text and media context with MiniMax H3 Context IR and produce an enhanced, structured video prompt. Feed the output into the prompt of a MiniMax H3 video node and attach the same media there in the same order, because the enhanced prompt refers to the attached media by position.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [
+     "first_frame",
+     "last_frame"
+    ],
+    "input_groups": [
+     "model.reference_images",
+     "model.reference_videos",
+     "model.reference_audios"
+    ]
+   },
+   "expr": "\n                (\n                  $imgsRaw := $lookup(inputGroups, \"model.reference_images\");\n                  $imgs := $imgsRaw ? $imgsRaw : 0;\n                  $vidsRaw := $lookup(inputGroups, \"model.reference_videos\");\n                  $vids := $vidsRaw ? $vidsRaw : 0;\n                  $audsRaw := $lookup(inputGroups, \"model.reference_audios\");\n                  $auds := $audsRaw ? $audsRaw : 0;\n                  $frames := (inputs.first_frame.connected ? 1 : 0) + (inputs.last_frame.connected ? 1 : 0);\n                  ($imgs + $vids + $auds) > 0\n                    ? {\"type\": \"range_usd\", \"min_usd\": 0.06, \"max_usd\": 0.11, \"format\": {\"approximate\": true}}\n                    : $frames > 0\n                      ? {\"type\": \"usd\", \"usd\": 0.05, \"format\": {\"approximate\": true}}\n                      : {\"type\": \"usd\", \"usd\": 0.02, \"format\": {\"approximate\": true}}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxHailuo03RegenerateNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Model to use for video regeneration.",
+      "options": [
+       {
+        "key": "MiniMax H3",
+        "inputs": {
+         "required": {
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "The exact prompt used to generate the source video.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "tooltip": "Resolution to re-render the source video at.",
+            "multiselect": false,
+            "options": [
+             "2K"
+            ]
+           }
+          ],
+          "reference_images": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Reference images from the original generation, in the same order. Up to 9 images.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_image": [
+                "IMAGE",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "image_1",
+              "image_2",
+              "image_3",
+              "image_4",
+              "image_5",
+              "image_6",
+              "image_7",
+              "image_8",
+              "image_9"
+             ],
+             "min": 0
+            }
+           }
+          ],
+          "reference_videos": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Reference videos from the original generation, in the same order. Up to 3 videos, 2-15 seconds each, 15 seconds in total.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_video": [
+                "VIDEO",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "video_1",
+              "video_2",
+              "video_3"
+             ],
+             "min": 0
+            }
+           }
+          ],
+          "reference_audios": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Audio references from the original generation, in the same order. Up to 3 clips, 2-15 seconds each, 15 seconds in total. Cannot be used without a reference image or video.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_audio": [
+                "AUDIO",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "audio_1",
+              "audio_2",
+              "audio_3"
+             ],
+             "min": 0
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "video": [
+     "VIDEO",
+     {
+      "tooltip": "The MiniMax H3 768P output video to re-render. Connect the unmodified output of a MiniMax H3 video node (24 FPS, 4-15 seconds). 2K outputs cannot be used."
+     }
+    ],
+    "watermark": [
+     "BOOLEAN",
+     {
+      "tooltip": "Whether to add an AIGC watermark to the video.",
+      "advanced": true,
+      "default": false
+     }
+    ]
+   },
+   "optional": {
+    "first_frame": [
+     "IMAGE",
+     {
+      "tooltip": "First frame image from the original generation, if one was used."
+     }
+    ],
+    "last_frame": [
+     "IMAGE",
+     {
+      "tooltip": "Last frame image from the original generation, if one was used."
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "video",
+    "watermark"
+   ],
+   "optional": [
+    "first_frame",
+    "last_frame"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxHailuo03RegenerateNode",
+  "display_name": "MiniMax H3 Regenerate to 2K",
+  "description": "Re-render a MiniMax H3 768P output at 2K resolution. Connect the unmodified 768P video and the exact prompt used to generate it; if the original generation used first/last frames or reference media, attach the same inputs.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\": \"usd\", \"usd\": 0.0715, \"format\": {\"suffix\": \"/second\"}}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxHailuo03MaxRecastNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Model to use for video generation.",
+      "options": [
+       {
+        "key": "MiniMax H3 Max",
+        "inputs": {
+         "required": {
+          "video": [
+           "VIDEO",
+           {
+            "tooltip": "Source video, 5 to 30 seconds long; every shot must be 15 seconds or shorter."
+           }
+          ],
+          "reference_images": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "1 to 4 photos, one per new person, at least 256x256 pixels. By default they replace the main people in the video from left to right.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_image": [
+                "IMAGE",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "image_1",
+              "image_2",
+              "image_3",
+              "image_4"
+             ],
+             "min": 1
+            }
+           }
+          ],
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "Optional: who becomes whom, or what else to keep or change. Refer to the photos as @Image1..@Image4, e.g. 'the man becomes @Image2'.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "default": "768P",
+            "multiselect": false,
+            "options": [
+             "768P",
+             "1080P"
+            ]
+           }
+          ],
+          "enhance_realism": [
+           "BOOLEAN",
+           {
+            "tooltip": "More natural skin textures and better blending of the new people into the scene.",
+            "default": false
+           }
+          ],
+          "seed": [
+           "INT",
+           {
+            "tooltip": "Random seed. The same request with the same seed gives similar, but not guaranteed identical, results.",
+            "default": 42,
+            "min": 0,
+            "max": 4294967295,
+            "step": 1,
+            "control_after_generate": true,
+            "display": "number"
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxHailuo03MaxRecastNode",
+  "display_name": "MiniMax H3 Max Recast",
+  "description": "Replace the people in a video with the people from reference photos, keeping the motion, camera, cuts and sound of the source video.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model.resolution",
+      "type": "COMBO"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $res := $lookup(widgets, \"model.resolution\");\n                  {\"type\": \"usd\", \"usd\": $res = \"1080p\" ? 0.6435 : 0.429, \"format\": {\"suffix\": \"/second\"}}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxHailuo03MaxExtendVideoNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Model to use for video generation.",
+      "options": [
+       {
+        "key": "MiniMax H3 Max",
+        "inputs": {
+         "required": {
+          "video": [
+           "VIDEO",
+           {
+            "tooltip": "Video to extend, 1.625 to 60 seconds long, up to 50 MB, aspect ratio between 0.4 and 2.5."
+           }
+          ],
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "What happens next. Describe the continuation, not the source. Refer to the reference audios as @Audio1..@Audio3, e.g. '@Audio1 for the voice'.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "reference_audios": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Optional audio references for the new footage, at least 2 seconds each and 14.5 seconds in total.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_audio": [
+                "AUDIO",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "audio_1",
+              "audio_2",
+              "audio_3"
+             ],
+             "min": 0
+            }
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "tooltip": "Seconds of new footage to add.",
+            "default": 5,
+            "min": 1,
+            "max": 15,
+            "step": 1,
+            "display": "slider"
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "default": "768P",
+            "multiselect": false,
+            "options": [
+             "480P",
+             "768P",
+             "1080P",
+             "2K"
+            ]
+           }
+          ],
+          "aspect_ratio": [
+           "COMBO",
+           {
+            "tooltip": "'auto' follows the source video; other values crop the video to the selected ratio.",
+            "default": "auto",
+            "multiselect": false,
+            "options": [
+             "auto",
+             "21:9",
+             "16:9",
+             "4:3",
+             "1:1",
+             "3:4",
+             "9:16"
+            ]
+           }
+          ],
+          "output": [
+           "COMBO",
+           {
+            "tooltip": "'extended' returns the whole video, re-rendered at the selected resolution, with the new footage. 'continuation' returns only the new footage, starting with a 1.6 second repeat of the source ending.",
+            "default": "extended",
+            "multiselect": false,
+            "options": [
+             "extended",
+             "continuation"
+            ]
+           }
+          ],
+          "prompt_expansion": [
+           "BOOLEAN",
+           {
+            "tooltip": "Rewrite the prompt using the source video to keep the continuation consistent. Turn it off to get reproducible results for the same seed.",
+            "advanced": true,
+            "default": true
+           }
+          ],
+          "seed": [
+           "INT",
+           {
+            "tooltip": "Random seed. The same request with the same seed gives similar, but not guaranteed identical, results.",
+            "default": 42,
+            "min": 0,
+            "max": 4294967295,
+            "step": 1,
+            "control_after_generate": true,
+            "display": "number"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "MiniMax H3 Max Turbo",
+        "inputs": {
+         "required": {
+          "video": [
+           "VIDEO",
+           {
+            "tooltip": "Video to extend, 1.625 to 60 seconds long, up to 50 MB, aspect ratio between 0.4 and 2.5."
+           }
+          ],
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "What happens next. Describe the continuation, not the source. Refer to the reference audios as @Audio1..@Audio3, e.g. '@Audio1 for the voice'.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "reference_audios": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Optional audio references for the new footage, at least 2 seconds each and 14.5 seconds in total.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_audio": [
+                "AUDIO",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "audio_1",
+              "audio_2",
+              "audio_3"
+             ],
+             "min": 0
+            }
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "tooltip": "Seconds of new footage to add.",
+            "default": 5,
+            "min": 1,
+            "max": 15,
+            "step": 1,
+            "display": "slider"
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "default": "768P",
+            "multiselect": false,
+            "options": [
+             "480P",
+             "768P",
+             "1080P",
+             "2K"
+            ]
+           }
+          ],
+          "aspect_ratio": [
+           "COMBO",
+           {
+            "tooltip": "'auto' follows the source video; other values crop the video to the selected ratio.",
+            "default": "auto",
+            "multiselect": false,
+            "options": [
+             "auto",
+             "21:9",
+             "16:9",
+             "4:3",
+             "1:1",
+             "3:4",
+             "9:16"
+            ]
+           }
+          ],
+          "output": [
+           "COMBO",
+           {
+            "tooltip": "'extended' returns the whole video, re-rendered at the selected resolution, with the new footage. 'continuation' returns only the new footage, starting with a 1.6 second repeat of the source ending.",
+            "default": "extended",
+            "multiselect": false,
+            "options": [
+             "extended",
+             "continuation"
+            ]
+           }
+          ],
+          "prompt_expansion": [
+           "BOOLEAN",
+           {
+            "tooltip": "Rewrite the prompt using the source video to keep the continuation consistent. Turn it off to get reproducible results for the same seed.",
+            "advanced": true,
+            "default": true
+           }
+          ],
+          "seed": [
+           "INT",
+           {
+            "tooltip": "Random seed. The same request with the same seed gives similar, but not guaranteed identical, results.",
+            "default": 42,
+            "min": 0,
+            "max": 4294967295,
+            "step": 1,
+            "control_after_generate": true,
+            "display": "number"
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxHailuo03MaxExtendVideoNode",
+  "display_name": "MiniMax H3 Max Extend Video",
+  "description": "Continue a video with new footage guided by a prompt and optional audio references.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model",
+      "type": "COMFY_DYNAMICCOMBO_V3"
+     },
+     {
+      "name": "model.resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "model.duration",
+      "type": "INT"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $dur := $lookup(widgets, \"model.duration\");\n                  $res := $lookup(widgets, \"model.resolution\");\n                  $units := $res = \"2k\" ? 6.4 : $res = \"1080p\" ? 3.2 : $res = \"768p\" ? 1.6 : 1;\n                  $rate := $lookup(widgets, \"model\") = \"minimax h3 max turbo\" ? 0.03575 : 0.0715;\n                  {\"type\": \"usd\", \"usd\": $dur * $units * $rate}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxHailuo03MaxReframeVideoNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Model to use for video generation.",
+      "options": [
+       {
+        "key": "MiniMax H3 Max",
+        "inputs": {
+         "required": {
+          "video": [
+           "VIDEO",
+           {
+            "tooltip": "Source video, 0.5 to 300 seconds long."
+           }
+          ],
+          "aspect_ratio": [
+           "COMBO",
+           {
+            "default": "9:16",
+            "multiselect": false,
+            "options": [
+             "16:9",
+             "9:16",
+             "1:1",
+             "4:3",
+             "3:4",
+             "21:9",
+             "9:21"
+            ]
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "default": "768P",
+            "multiselect": false,
+            "options": [
+             "480P",
+             "768P",
+             "1080P"
+            ]
+           }
+          ],
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "Optional guidance for the generated surroundings.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "seed": [
+           "INT",
+           {
+            "tooltip": "Random seed. The same request with the same seed gives similar, but not guaranteed identical, results.",
+            "default": 42,
+            "min": 0,
+            "max": 4294967295,
+            "step": 1,
+            "control_after_generate": true,
+            "display": "number"
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxHailuo03MaxReframeVideoNode",
+  "display_name": "MiniMax H3 Max Reframe Video",
+  "description": "Adapt a video to a new aspect ratio by fitting it on a new canvas and generating the surrounding areas. The timing and sound of the source video are kept.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model.resolution",
+      "type": "COMBO"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $res := $lookup(widgets, \"model.resolution\");\n                  $rate := $res = \"1080p\" ? 0.2288 : $res = \"768p\" ? 0.1144 : 0.0715;\n                  {\n                    \"type\": \"range_usd\",\n                    \"min_usd\": $rate,\n                    \"max_usd\": $rate * 1.13,\n                    \"format\": {\"approximate\": true, \"suffix\": \"/second\"}\n                  }\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxHailuo03MaxInsertVideoNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Model to use for video generation.",
+      "options": [
+       {
+        "key": "MiniMax H3 Max",
+        "inputs": {
+         "required": {
+          "video": [
+           "VIDEO",
+           {
+            "tooltip": "Source video, up to 60 seconds long, aspect ratio between 0.4 and 2.5."
+           }
+          ],
+          "reference_images": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Optional reference images for the new scene, referred to in the prompt as @Image1..@Image9 in connection order.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_image": [
+                "IMAGE",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "image_1",
+              "image_2",
+              "image_3",
+              "image_4",
+              "image_5",
+              "image_6",
+              "image_7",
+              "image_8",
+              "image_9"
+             ],
+             "min": 0
+            }
+           }
+          ],
+          "reference_videos": [
+           "COMFY_AUTOGROW_V3",
+           {
+            "tooltip": "Optional reference videos for the new scene, referred to in the prompt as @Video1..@Video3 in connection order. 2-15 seconds each, 15 seconds in total.",
+            "template": {
+             "input": {
+              "required": {
+               "reference_video": [
+                "VIDEO",
+                {}
+               ]
+              }
+             },
+             "names": [
+              "video_1",
+              "video_2",
+              "video_3"
+             ],
+             "min": 0
+            }
+           }
+          ],
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "The new scene. A prompt or at least one reference is required; references without a prompt are often ignored.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "start_time": [
+           "FLOAT",
+           {
+            "tooltip": "Second where the source video stops and the new scene begins.",
+            "default": 2.0,
+            "min": 1.625,
+            "max": 60.0,
+            "step": 0.001
+           }
+          ],
+          "resume_time": [
+           "FLOAT",
+           {
+            "tooltip": "Second where the source video resumes after the new scene. Must be after start_time and at least 1.375 seconds before the end of the video. The source between start_time and resume_time is removed.",
+            "default": 3.0,
+            "min": 1.625,
+            "max": 60.0,
+            "step": 0.001
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "tooltip": "Length of the new scene in seconds.",
+            "default": 5,
+            "min": 5,
+            "max": 13,
+            "step": 1,
+            "display": "slider"
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "default": "768P",
+            "multiselect": false,
+            "options": [
+             "480P",
+             "768P"
+            ]
+           }
+          ],
+          "color_match": [
+           "BOOLEAN",
+           {
+            "tooltip": "Match the colors of the new scene to the source video.",
+            "advanced": true,
+            "default": true
+           }
+          ],
+          "prompt_expansion": [
+           "BOOLEAN",
+           {
+            "tooltip": "Rewrite the prompt using the source video. Turn it off to get reproducible results for the same seed.",
+            "advanced": true,
+            "default": true
+           }
+          ],
+          "seed": [
+           "INT",
+           {
+            "tooltip": "Random seed. The same request with the same seed gives similar, but not guaranteed identical, results.",
+            "default": 42,
+            "min": 0,
+            "max": 2147483647,
+            "step": 1,
+            "control_after_generate": true,
+            "display": "number"
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxHailuo03MaxInsertVideoNode",
+  "display_name": "MiniMax H3 Max Insert Video",
+  "description": "Replace the part of a video between the start and resume times with a newly generated scene, guided by a prompt and optional reference images and videos.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model.resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "model.duration",
+      "type": "INT"
+     }
+    ],
+    "inputs": [],
+    "input_groups": [
+     "model.reference_images",
+     "model.reference_videos"
+    ]
+   },
+   "expr": "\n                (\n                  $dur := $lookup(widgets, \"model.duration\");\n                  $res := $lookup(widgets, \"model.resolution\");\n                  $imgsRaw := $lookup(inputGroups, \"model.reference_images\");\n                  $imgs := $imgsRaw ? $imgsRaw : 0;\n                  $vidsRaw := $lookup(inputGroups, \"model.reference_videos\");\n                  $vids := $vidsRaw ? $vidsRaw : 0;\n                  $base := $dur * ($res = \"768p\" ? 1.2 : 1);\n                  $maxTokens := 240 + $imgs * 2048 + ($vids > 0 ? ($res = \"768p\" ? 225000 : 87000) : 0);\n                  $maxUnits := $base + ($maxTokens > 4096 ? ($maxTokens - 4096) * 0.0004 : 0);\n                  $maxUnits = $base\n                    ? {\"type\": \"usd\", \"usd\": $base * 0.0715}\n                    : {\"type\": \"range_usd\", \"min_usd\": $base * 0.0715, \"max_usd\": $maxUnits * 0.0715,\n                       \"format\": {\"approximate\": true}}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxHailuo03MaxLipSyncNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Model to use for video generation.",
+      "options": [
+       {
+        "key": "MiniMax H3 Max",
+        "inputs": {
+         "required": {
+          "image": [
+           "IMAGE",
+           {
+            "tooltip": "Image to animate, at least 256x256 pixels, aspect ratio between 0.4 and 2.5."
+           }
+          ],
+          "audio": [
+           "AUDIO",
+           {
+            "tooltip": "Audio to lip-sync to, 5 to 899 seconds long."
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "tooltip": "Output resolution. The aspect ratio is the supported one nearest to the image.",
+            "default": "768P",
+            "multiselect": false,
+            "options": [
+             "480P",
+             "768P",
+             "1080P",
+             "2K"
+            ]
+           }
+          ],
+          "transcription": [
+           "BOOLEAN",
+           {
+            "tooltip": "Transcribe the audio to guide the lip synchronization.",
+            "advanced": true,
+            "default": false
+           }
+          ],
+          "seed": [
+           "INT",
+           {
+            "tooltip": "Random seed. The same request with the same seed gives similar, but not guaranteed identical, results.",
+            "default": 42,
+            "min": 0,
+            "max": 2147483647,
+            "step": 1,
+            "control_after_generate": true,
+            "display": "number"
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxHailuo03MaxLipSyncNode",
+  "display_name": "MiniMax H3 Max Lip Sync",
+  "description": "Animate an image so that its mouth movements follow the audio. The video is as long as the audio.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model.resolution",
+      "type": "COMBO"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $res := $lookup(widgets, \"model.resolution\");\n                  $rate := $res = \"2k\" ? 0.4576 : $res = \"1080p\" ? 0.2288 : $res = \"480p\" ? 0.0715 : 0.1144;\n                  {\n                    \"type\": \"range_usd\",\n                    \"min_usd\": $rate,\n                    \"max_usd\": $rate * 1.2,\n                    \"format\": {\"approximate\": true, \"suffix\": \"/second\"}\n                  }\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxHailuo03MaxCameraControlNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Model to use for video generation.",
+      "options": [
+       {
+        "key": "MiniMax H3 Max",
+        "inputs": {
+         "required": {
+          "image": [
+           "IMAGE",
+           {
+            "tooltip": "First frame of the video, at least 256x256 pixels, aspect ratio between 0.4 and 2.5."
+           }
+          ],
+          "prompt": [
+           "STRING",
+           {
+            "tooltip": "Optional. When empty, the scene stays frozen and only the camera moves.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "azimuth": [
+           "INT",
+           {
+            "tooltip": "Horizontal orbit around the subject at the end of the video, in degrees from the image. Positive values move the camera to the right, so the subject turns toward the left of the frame. It is a target: a 90 degree orbit often lands between 30 and 90 degrees. Ignored when camera_info is connected.",
+            "default": 90,
+            "min": -360,
+            "max": 360,
+            "step": 1
+           }
+          ],
+          "elevation": [
+           "INT",
+           {
+            "tooltip": "Vertical camera angle at the end of the video, in degrees. Positive values look down from above, negative values look up from below. Ignored when camera_info is connected.",
+            "default": 0,
+            "min": -90,
+            "max": 90,
+            "step": 1
+           }
+          ],
+          "distance": [
+           "FLOAT",
+           {
+            "tooltip": "Camera distance at the end of the video relative to the image: 1 keeps it, below 1 moves closer, above 1 pulls back.",
+            "default": 1.0,
+            "min": 0.1,
+            "max": 10.0,
+            "step": 0.05
+           }
+          ],
+          "duration": [
+           "INT",
+           {
+            "default": 5,
+            "min": 1,
+            "max": 15,
+            "step": 1,
+            "display": "slider"
+           }
+          ],
+          "resolution": [
+           "COMBO",
+           {
+            "default": "768P",
+            "multiselect": false,
+            "options": [
+             "480P",
+             "768P",
+             "1080P"
+            ]
+           }
+          ],
+          "prompt_expansion_mode": [
+           "COMBO",
+           {
+            "tooltip": "How much effort is spent rewriting the prompt before generation.",
+            "default": "balanced",
+            "multiselect": false,
+            "options": [
+             "disabled",
+             "balanced",
+             "quality"
+            ]
+           }
+          ],
+          "seed": [
+           "INT",
+           {
+            "tooltip": "Random seed. The same request with the same seed gives similar, but not guaranteed identical, results.",
+            "default": 42,
+            "min": 0,
+            "max": 4294967295,
+            "step": 1,
+            "control_after_generate": true,
+            "display": "number"
+           }
+          ]
+         },
+         "optional": {
+          "camera_info": [
+           "LOAD3D_CAMERA",
+           {
+            "tooltip": "Optional end camera, e.g. from Create Camera Info or Compose Camera Angle Prompt, with the image as the front view. When connected, it sets the azimuth and elevation."
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxHailuo03MaxCameraControlNode",
+  "display_name": "MiniMax H3 Max Camera Control",
+  "description": "Generate a video that starts from the image and moves the camera to a new angle and distance around the subject.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/video/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model.resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "model.duration",
+      "type": "INT"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $dur := $lookup(widgets, \"model.duration\");\n                  $res := $lookup(widgets, \"model.resolution\");\n                  $rate := $res = \"1080p\" ? 0.2288 : $res = \"768p\" ? 0.1144 : 0.0715;\n                  {\"type\": \"usd\", \"usd\": $dur * $rate}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MinimaxH3ImageNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMBO",
+     {
+      "default": "MiniMax-H3-Image",
+      "multiselect": false,
+      "options": [
+       "MiniMax-H3-Image",
+       "MiniMax-H3-Image-Highspeed"
+      ]
+     }
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "tooltip": "With reference images connected, the prompt can be at most 8,000 characters.",
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "size": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "2K and 4K derive the size from the aspect ratio; custom sets an exact width and height.",
+      "options": [
+       {
+        "key": "2K",
+        "inputs": {
+         "required": {
+          "aspect_ratio": [
+           "COMBO",
+           {
+            "tooltip": "With 'auto', MiniMax picks the ratio from the prompt, or follows the reference image when one is connected. Text-to-image with enhance_prompt off needs a fixed ratio.",
+            "default": "auto",
+            "multiselect": false,
+            "options": [
+             "auto",
+             "1:1",
+             "4:3",
+             "3:4",
+             "3:2",
+             "2:3",
+             "5:4",
+             "4:5",
+             "16:9",
+             "9:16",
+             "2:1",
+             "1:2",
+             "21:9",
+             "9:21",
+             "3:1",
+             "1:3"
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "4K",
+        "inputs": {
+         "required": {
+          "aspect_ratio": [
+           "COMBO",
+           {
+            "tooltip": "With 'auto', MiniMax picks the ratio from the prompt, or follows the reference image when one is connected. Text-to-image with enhance_prompt off needs a fixed ratio.",
+            "default": "auto",
+            "multiselect": false,
+            "options": [
+             "auto",
+             "1:1",
+             "4:3",
+             "3:4",
+             "3:2",
+             "2:3",
+             "5:4",
+             "4:5",
+             "16:9",
+             "9:16",
+             "2:1",
+             "1:2",
+             "21:9",
+             "9:21",
+             "3:1",
+             "1:3"
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "custom",
+        "inputs": {
+         "required": {
+          "width": [
+           "INT",
+           {
+            "tooltip": "Width x height must be 655,360 to 20,000,000 pixels with an aspect ratio of at most 3:1.",
+            "default": 2048,
+            "min": 512,
+            "max": 7680,
+            "step": 16
+           }
+          ],
+          "height": [
+           "INT",
+           {
+            "tooltip": "Width x height must be 655,360 to 20,000,000 pixels with an aspect ratio of at most 3:1.",
+            "default": 2048,
+            "min": 512,
+            "max": 7680,
+            "step": 16
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "enhance_prompt": [
+     "BOOLEAN",
+     {
+      "tooltip": "MiniMax rewrites the prompt into a detailed scene description before generating. Image edits are always enhanced. When off, pick an aspect ratio or a custom size.",
+      "default": true
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed.",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ]
+   },
+   "optional": {
+    "images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "tooltip": "Optional reference images to edit or combine, referred to in the prompt as @Image1..@Image16 in connection order. Up to 16.",
+      "template": {
+       "input": {
+        "required": {
+         "image": [
+          "IMAGE",
+          {}
+         ]
+        }
+       },
+       "names": [
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4",
+        "image_5",
+        "image_6",
+        "image_7",
+        "image_8",
+        "image_9",
+        "image_10",
+        "image_11",
+        "image_12",
+        "image_13",
+        "image_14",
+        "image_15",
+        "image_16"
+       ],
+       "min": 0
+      }
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "prompt",
+    "size",
+    "enhance_prompt",
+    "seed"
+   ],
+   "optional": [
+    "images"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE",
+   "STRING"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "IMAGE",
+   "revised_prompt"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MinimaxH3ImageNode",
+  "display_name": "MiniMax H3 Image",
+  "description": "Generate images from text, or edit and combine up to 16 reference images, with MiniMax H3-Image. Refer to the references in the prompt by their order: @Image1, @Image2, and so on.",
+  "python_module": "comfy_api_nodes.nodes_minimax",
+  "category": "partner/image/MiniMax",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model",
+      "type": "COMBO"
+     },
+     {
+      "name": "size",
+      "type": "COMFY_DYNAMICCOMBO_V3"
+     },
+     {
+      "name": "size.width",
+      "type": "INT"
+     },
+     {
+      "name": "size.height",
+      "type": "INT"
+     },
+     {
+      "name": "enhance_prompt",
+      "type": "BOOLEAN"
+     }
+    ],
+    "inputs": [],
+    "input_groups": [
+     "images"
+    ]
+   },
+   "expr": "\n                (\n                  $hs := widgets.model = \"minimax-h3-image-highspeed\";\n                  $outRate := $hs ? 0.000010868 : 0.000005434;\n                  $imgRate := $hs ? 0.00000429 : 0.000002145;\n                  $txtRate := 0.000003289;\n                  $px := widgets.size = \"custom\"\n                    ? $lookup(widgets, \"size.width\") * $lookup(widgets, \"size.height\")\n                    : (widgets.size = \"4k\" ? 16777216 : 4194304);\n                  $out := ($px > 4194304 ? $px : 4194304) / 1024 * $outRate;\n                  $refsRaw := inputGroups.images;\n                  $refs := $refsRaw ? $refsRaw : 0;\n                  $txt := $refs > 0\n                    ? [2000 + 300 * ($refs - 1), 6500 + 800 * ($refs - 1)]\n                    : (widgets.enhance_prompt = false ? [0, 300] : [900, 5000]);\n                  {\n                    \"type\": \"range_usd\",\n                    \"min_usd\": $out + $txt[0] * $txtRate + $refs * 2050 * $imgRate,\n                    \"max_usd\": $out + $txt[1] * $txtRate + $refs * 8194 * $imgRate,\n                    \"format\": {\"approximate\": true}\n                  }\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "PikaH3FlexVideoNode": {
+  "input": {
+   "required": {
+    "prompt": [
+     "STRING",
+     {
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "tooltip": "1080p and above render at 768p and upscale once. The same seed at 480p gives a different video.",
+      "default": "768p",
+      "multiselect": false,
+      "options": [
+       "480p",
+       "768p",
+       "1080p",
+       "2k",
+       "4k"
+      ]
+     }
+    ],
+    "aspect_ratio": [
+     "COMBO",
+     {
+      "tooltip": "auto follows the first connected frame, otherwise the prompt.",
+      "default": "auto",
+      "multiselect": false,
+      "options": [
+       "auto",
+       "21:9",
+       "16:9",
+       "3:2",
+       "4:3",
+       "5:4",
+       "1:1",
+       "4:5",
+       "3:4",
+       "2:3",
+       "9:16",
+       "9:21"
+      ]
+     }
+    ],
+    "duration": [
+     "INT",
+     {
+      "tooltip": "The output length follows a frame grid: 5 seconds gives 124 frames, about 5.17 seconds.",
+      "default": 5,
+      "min": 5,
+      "max": 15
+     }
+    ],
+    "rewrite_prompt": [
+     "BOOLEAN",
+     {
+      "tooltip": "Let Pika expand the prompt first. The same seed then gives a different video on each run.",
+      "default": false
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "With rewrite_prompt off, the same seed repeats the video exactly. A local run with the same seed gives a different result.",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true
+     }
+    ]
+   },
+   "optional": {
+    "first_frame": [
+     "IMAGE",
+     {}
+    ],
+    "last_frame": [
+     "IMAGE",
+     {}
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "prompt",
+    "resolution",
+    "aspect_ratio",
+    "duration",
+    "rewrite_prompt",
+    "seed"
+   ],
+   "optional": [
+    "first_frame",
+    "last_frame"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "PikaH3FlexVideoNode",
+  "display_name": "Pika H3 Flex Video",
+  "description": "Pika H3 Flex, Pika's post-trained MiniMax H3. Generate video with synchronized audio from text and optional first and last frames.",
+  "python_module": "comfy_api_nodes.nodes_pika",
+  "category": "partner/video/Pika",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "duration",
+      "type": "INT"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $res := widgets.resolution;\n                  $d := widgets.duration;\n                  $rate := $lookup({\"480p\": 0.0143, \"768p\": 0.0286, \"1080p\": 0.05005, \"2k\": 0.0572, \"4k\": 0.1144}, $res);\n                  $type($d) = \"number\"\n                    ? {\"type\":\"usd\",\"usd\": $rate * (($res = \"480p\" or $res = \"768p\")\n                        ? $d : ($ceil((24 * $d - 5) / 17) * 17 + 5) / 24)}\n                    : {\"type\":\"usd\",\"usd\": $rate,\"format\":{\"suffix\":\"/second\"}}\n                )\n                "
+  },
+  "search_aliases": [
+   "minimax h3",
+   "h3 flex",
+   "pika h3",
+   "text to video",
+   "image to video",
+   "first last frame"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "PikaH3FlexReferenceVideoNode": {
+  "input": {
+   "required": {
+    "prompt": [
+     "STRING",
+     {
+      "tooltip": "Refer to references as @Image1, @Video1, @Audio1, or as <Picture 1>, <Video 1>, <Audio 1>.",
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "reference_video_audio": [
+     "BOOLEAN",
+     {
+      "tooltip": "The sound of connected videos is copied to the output. Turn this off for new ambience or motion transfer with new music. A talking head with no dialogue in the prompt then gets invented speech.",
+      "default": true
+     }
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "tooltip": "1080p and above render at 768p and upscale once. The same seed at 480p gives a different video.",
+      "default": "768p",
+      "multiselect": false,
+      "options": [
+       "480p",
+       "768p",
+       "1080p",
+       "2k",
+       "4k"
+      ]
+     }
+    ],
+    "aspect_ratio": [
+     "COMBO",
+     {
+      "tooltip": "auto follows a reference video, otherwise the prompt. Reference images do not affect it.",
+      "default": "auto",
+      "multiselect": false,
+      "options": [
+       "auto",
+       "21:9",
+       "16:9",
+       "3:2",
+       "4:3",
+       "5:4",
+       "1:1",
+       "4:5",
+       "3:4",
+       "2:3",
+       "9:16",
+       "9:21"
+      ]
+     }
+    ],
+    "duration": [
+     "INT",
+     {
+      "tooltip": "The output length follows a frame grid: 5 seconds gives 124 frames, about 5.17 seconds.",
+      "default": 5,
+      "min": 5,
+      "max": 15
+     }
+    ],
+    "rewrite_prompt": [
+     "BOOLEAN",
+     {
+      "tooltip": "Let Pika expand the prompt first. The same seed then gives a different video on each run.",
+      "default": false
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "With rewrite_prompt off, the same seed repeats the video exactly. A local run with the same seed gives a different result.",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true
+     }
+    ]
+   },
+   "optional": {
+    "reference_images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "tooltip": "Up to 9 images, referred to in the prompt as @Image1..@Image9 in connection order. At least one image or video is required.",
+      "template": {
+       "input": {
+        "required": {
+         "reference_image": [
+          "IMAGE",
+          {}
+         ]
+        }
+       },
+       "names": [
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4",
+        "image_5",
+        "image_6",
+        "image_7",
+        "image_8",
+        "image_9"
+       ],
+       "min": 0
+      }
+     }
+    ],
+    "reference_videos": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "tooltip": "Up to 3 videos, referred to in the prompt as @Video1..@Video3 in connection order. 2-15 seconds each, 15 seconds in total. Billed per second.",
+      "template": {
+       "input": {
+        "required": {
+         "reference_video": [
+          "VIDEO",
+          {}
+         ]
+        }
+       },
+       "names": [
+        "video_1",
+        "video_2",
+        "video_3"
+       ],
+       "min": 0
+      }
+     }
+    ],
+    "reference_audios": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "tooltip": "Up to 3 clips, referred to in the prompt as @Audio1..@Audio3. 2-15 seconds each, 15 seconds in total. When copied to the output, clips play in connection order, ahead of the sound of connected videos, whichever number the prompt names.",
+      "template": {
+       "input": {
+        "required": {
+         "reference_audio": [
+          "AUDIO",
+          {}
+         ]
+        }
+       },
+       "names": [
+        "audio_1",
+        "audio_2",
+        "audio_3"
+       ],
+       "min": 0
+      }
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "prompt",
+    "reference_video_audio",
+    "resolution",
+    "aspect_ratio",
+    "duration",
+    "rewrite_prompt",
+    "seed"
+   ],
+   "optional": [
+    "reference_images",
+    "reference_videos",
+    "reference_audios"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VIDEO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VIDEO"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "PikaH3FlexReferenceVideoNode",
+  "display_name": "Pika H3 Flex Reference to Video",
+  "description": "Pika H3 Flex, Pika's post-trained MiniMax H3. Generate or edit video with synchronized audio guided by reference images, videos and audio.",
+  "python_module": "comfy_api_nodes.nodes_pika",
+  "category": "partner/video/Pika",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "duration",
+      "type": "INT"
+     }
+    ],
+    "inputs": [],
+    "input_groups": [
+     "reference_videos"
+    ]
+   },
+   "expr": "\n                (\n                  $res := widgets.resolution;\n                  $d := widgets.duration;\n                  $rate := $lookup({\"480p\": 0.0429, \"768p\": 0.0858, \"1080p\": 0.10725, \"2k\": 0.1144, \"4k\": 0.143}, $res);\n                  $vidsRaw := $lookup(inputGroups, \"reference_videos\");\n                  $vids := $vidsRaw ? $vidsRaw : 0;\n                  $type($d) != \"number\"\n                    ? {\"type\":\"usd\",\"usd\": $rate,\"format\":{\"suffix\":\"/second\"}}\n                    : (\n                        $base := $rate * (($res = \"480p\" or $res = \"768p\")\n                          ? $d : ($ceil((24 * $d - 5) / 17) * 17 + 5) / 24);\n                        $vids > 0\n                          ? {\"type\":\"range_usd\",\"min_usd\": $base + $vids * 2 * $rate,\"max_usd\": $base + 15 * $rate,\n                             \"format\":{\"approximate\": true}}\n                          : {\"type\":\"usd\",\"usd\": $base}\n                      )\n                )\n                "
+  },
+  "search_aliases": [
+   "minimax h3",
+   "h3 flex",
+   "pika h3",
+   "video editing",
+   "motion transfer",
+   "reference video"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ }
+}
