@@ -295,6 +295,99 @@ func (s *Server) handleAssembleEpisode(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusAccepted, map[string]any{"taskId": taskID, "status": "queued"})
 }
 
+func (s *Server) handleImportEpisodeRender(w http.ResponseWriter, r *http.Request) {
+	epID, err := parseUUID(r.PathValue("epId"))
+	if err != nil {
+		writeErr(w, http.StatusBadRequest, "invalid episode id")
+		return
+	}
+	var body struct {
+		VideoMediaID        uuid.UUID       `json:"videoMediaId"`
+		SRTMediaID          *uuid.UUID      `json:"srtMediaId"`
+		Purpose             string          `json:"purpose"` // preview | public_release
+		MeasuredLufs        *float64        `json:"measuredLufs"`
+		MeasuredTruePeak    *float64        `json:"measuredTruePeak"`
+		ActualDurationSec   *float64        `json:"actualDurationSec"`
+		ValidationReport    json.RawMessage `json:"validationReport"`
+		DeliveryCheckPassed *bool           `json:"deliveryCheckPassed"`
+		AIGCLabeled         *bool           `json:"aigcLabeled"`
+		Note                string          `json:"note"`
+	}
+	if err := decodeJSON(r, &body); err != nil {
+		writeErr(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	if body.VideoMediaID == uuid.Nil {
+		writeErr(w, http.StatusBadRequest, "videoMediaId 不能为空")
+		return
+	}
+
+	var projectID uuid.UUID
+	var epCode string
+	if err := s.Pool.QueryRow(r.Context(), `SELECT project_id, code FROM episodes WHERE id=$1`, epID).Scan(&projectID, &epCode); err != nil {
+		writeErr(w, http.StatusNotFound, "剧集不存在")
+		return
+	}
+	var mediaDur *float64
+	if err := s.Pool.QueryRow(r.Context(), `SELECT duration_sec FROM media_objects WHERE id=$1`, body.VideoMediaID).Scan(&mediaDur); err != nil {
+		writeErr(w, http.StatusBadRequest, "videoMediaId 对应的媒体文件不存在")
+		return
+	}
+
+	purpose := strings.TrimSpace(body.Purpose)
+	if purpose != "preview" && purpose != "public_release" {
+		purpose = "public_release"
+	}
+	actualDur := body.ActualDurationSec
+	if actualDur == nil {
+		actualDur = mediaDur
+	}
+	report := body.ValidationReport
+	if len(report) == 0 || string(report) == "null" {
+		report = json.RawMessage("{}")
+	}
+	passed := true
+	if body.DeliveryCheckPassed != nil {
+		passed = *body.DeliveryCheckPassed
+	}
+	aigc := false
+	if body.AIGCLabeled != nil {
+		aigc = *body.AIGCLabeled
+	}
+	uid, _ := currentActor(r)
+
+	var renderID uuid.UUID
+	err = s.Pool.QueryRow(r.Context(), `
+		INSERT INTO episode_renders (
+			project_id, episode_id, purpose, video_media_id, srt_media_id,
+			measured_lufs, measured_true_peak, actual_duration_sec,
+			validation_report, delivery_check_passed, aigc_labeled, created_by
+		) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+		RETURNING id
+	`, projectID, epID, purpose, body.VideoMediaID, body.SRTMediaID,
+		body.MeasuredLufs, body.MeasuredTruePeak, actualDur,
+		report, passed, aigc, uid).Scan(&renderID)
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, "写入成片记录失败: "+err.Error())
+		return
+	}
+
+	note := strings.TrimSpace(body.Note)
+	if note == "" {
+		note = "导入手工剪辑定稿成片（" + purpose + "）"
+	}
+	s.logAudit(r.Context(), projectID, r, "剪辑", "assemble", "episode.render_imported", epCode, note, map[string]any{"renderId": renderID, "videoMediaId": body.VideoMediaID})
+	s.Events.Publish(r.Context(), projectID, "render.created", renderID.String(), map[string]any{"episodeId": epID, "videoMediaId": body.VideoMediaID})
+	writeJSON(w, http.StatusCreated, map[string]any{
+		"id":           renderID,
+		"episodeId":    epID,
+		"episodeCode":  epCode,
+		"videoMediaId": body.VideoMediaID,
+		"videoUrl":     "/api/v1/media/" + body.VideoMediaID.String(),
+		"purpose":      purpose,
+	})
+}
+
 func (s *Server) queryRenders(ctx context.Context, projectID uuid.UUID) []map[string]any {
 	rows, err := s.Pool.Query(ctx, `
 		SELECT r.id, r.episode_id, e.code, r.purpose, r.video_media_id, r.srt_media_id,

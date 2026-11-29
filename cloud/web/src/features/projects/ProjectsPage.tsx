@@ -148,7 +148,7 @@ export function ProjectsPage() {
                 key={p.id}
                 className="group rounded-2xl border border-zinc-800/90 bg-zinc-900/70 hover:border-indigo-500/50 overflow-hidden flex flex-col transition"
               >
-                <Link to={`/projects/${p.id}/canvas`} className="relative h-44 bg-zinc-950 flex items-center justify-center overflow-hidden">
+                <Link to={`/projects/${p.id}/script`} className="relative h-44 bg-zinc-950 flex items-center justify-center overflow-hidden">
                   {p.coverUrl ? (
                     <img src={p.coverUrl} alt={p.title} className="w-full h-full object-contain opacity-90 group-hover:scale-105 transition duration-300" />
                   ) : (
@@ -175,7 +175,9 @@ export function ProjectsPage() {
                 <div className="p-4 flex-1 flex flex-col gap-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <h2 className="text-base font-semibold text-zinc-100 truncate">{p.title}</h2>
+                      <Link to={`/projects/${p.id}/script`} className="block group/title">
+                        <h2 className="text-base font-semibold text-zinc-100 group-hover/title:text-indigo-300 truncate transition">{p.title}</h2>
+                      </Link>
                       <p className="text-xs text-zinc-400 truncate mt-0.5">
                         {WORKFLOW_MODES[p.workflowMode]} · {p.mode === 'short' ? '独立短片' : '连载剧集'}
                       </p>
@@ -225,14 +227,14 @@ export function ProjectsPage() {
                       {p.counts.pendingReviews > 0 ? `${p.counts.pendingReviews} 项待审` : new Date(p.updatedAt).toLocaleDateString('zh-CN')}
                     </span>
                     <div className="flex items-center gap-3">
-                      <Link to={`/projects/${p.id}/script`} className="text-zinc-400 hover:text-zinc-100">
-                        分镜台
+                      <Link to={`/projects/${p.id}/canvas`} className="text-zinc-400 hover:text-zinc-100">
+                        创作画布
                       </Link>
                       <Link
-                        to={`/projects/${p.id}/canvas`}
+                        to={`/projects/${p.id}/script`}
                         className="text-indigo-400 hover:text-indigo-300 font-medium inline-flex items-center gap-1"
                       >
-                        进入画布
+                        进入剧本分镜
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>

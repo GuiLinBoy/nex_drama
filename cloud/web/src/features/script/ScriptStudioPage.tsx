@@ -8,10 +8,12 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Eye,
   Film,
   GitBranch,
   Image as ImageIcon,
   Maximize2,
+  Pencil,
   Play,
   Plus,
   RefreshCw,
@@ -26,6 +28,7 @@ import {
   X,
 } from 'lucide-react';
 import { api, ClipItem, ClipTake, PreflightReport } from '../../api/client';
+import { MarkdownView, stripMarkdownPreview } from '../../components/MarkdownView';
 import { useUIStore } from '../../stores/uiStore';
 
 const MODE_LABELS: Record<string, string> = {
@@ -47,7 +50,16 @@ export function ScriptStudioPage() {
   });
 
   const data = projQ.data;
-  const sourceDoc = data?.documents.find((d) => d.docType === 'source');
+  const sortedDocs = React.useMemo(() => {
+    const docs = data?.documents ? [...data.documents] : [];
+    const orderRank = (t: string) => (t === 'source' ? 0 : t === 'outline' ? 1 : 2);
+    return docs.sort((a, b) => orderRank(a.docType) - orderRank(b.docType));
+  }, [data?.documents]);
+  const sourceDoc = sortedDocs.find((d) => d.docType === 'source');
+  const [activeDocId, setActiveDocId] = useState<string>('');
+  const activeDoc = sortedDocs.find((d) => d.id === activeDocId) || sourceDoc || sortedDocs[0];
+  const [docViewMode, setDocViewMode] = useState<'preview' | 'edit'>('preview');
+  const [storyViewMode, setStoryViewMode] = useState<'preview' | 'edit'>('preview');
   const [sourceText, setSourceText] = useState('');
   const [selectedClipId, setSelectedClipId] = useState<string>('');
 
@@ -80,8 +92,11 @@ export function ScriptStudioPage() {
   const [lessonModal, setLessonModal] = useState<{ symptom: string; remedy: string; evidence: string } | null>(null);
 
   useEffect(() => {
-    if (sourceDoc) setSourceText(sourceDoc.contentText);
-  }, [sourceDoc?.id, sourceDoc?.sha256]);
+    if (activeDoc) {
+      setSourceText(activeDoc.contentText);
+      if (activeDocId !== activeDoc.id) setActiveDocId(activeDoc.id);
+    }
+  }, [activeDoc?.id, activeDoc?.sha256]);
 
   useEffect(() => {
     if (!data) return;
@@ -125,13 +140,13 @@ export function ScriptStudioPage() {
   const saveDocMut = useMutation({
     mutationFn: () =>
       api.upsertDocument(projectId!, {
-        id: sourceDoc?.id,
-        docType: 'source',
-        title: sourceDoc?.title || '原稿剧本',
+        id: activeDoc?.id,
+        docType: activeDoc?.docType || 'source',
+        title: activeDoc?.title || '原稿剧本',
         contentText: sourceText,
       }),
     onSuccess: () => {
-      pushToast('success', '原稿已保存到云端');
+      pushToast('success', `${activeDoc?.title || '原稿'} 已保存到云端`);
       qc.invalidateQueries({ queryKey: ['project', projectId] });
     },
     onError: (e: Error) => pushToast('error', e.message),
@@ -139,12 +154,14 @@ export function ScriptStudioPage() {
 
   const breakdownMut = useMutation({
     mutationFn: async () => {
-      await api.upsertDocument(projectId!, {
-        id: sourceDoc?.id,
-        docType: 'source',
-        title: sourceDoc?.title || '原稿剧本',
-        contentText: sourceText,
-      });
+      if (!activeDoc || activeDoc.docType === 'source') {
+        await api.upsertDocument(projectId!, {
+          id: sourceDoc?.id,
+          docType: 'source',
+          title: sourceDoc?.title || '原稿剧本',
+          contentText: sourceText,
+        });
+      }
       return api.aiBreakdown(projectId!);
     },
     onSuccess: () => {
@@ -352,26 +369,54 @@ export function ScriptStudioPage() {
   const takes: ClipTake[] = selectedClip?.takes || [];
 
   return (
-    <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-3.5rem)] divide-y lg:divide-y-0 lg:divide-x divide-zinc-800">
-      {/* Left: Novel / Source script + AI Breakdown */}
-      <section className="lg:col-span-3 flex flex-col bg-zinc-950/60">
-        <div className="p-4 border-b border-zinc-800 flex items-center justify-between gap-2">
-          <div>
-            <h2 className="text-sm font-semibold text-zinc-100">原稿剧本</h2>
-            <p className="text-[11px] text-zinc-400">{data.project.title} · {data.project.ratio}</p>
+    <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 lg:h-[calc(100vh-3.5rem)] min-h-[calc(100vh-3.5rem)] divide-y lg:divide-y-0 lg:divide-x divide-zinc-800 lg:overflow-hidden">
+      {/* Left: Novel / Source script + Docs Markdown Preview & Edit + AI Breakdown */}
+      <section className="lg:col-span-4 flex flex-col bg-zinc-950/60 min-h-0">
+        <div className="p-3.5 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div className="min-w-0">
+            <h2 className="text-sm font-semibold text-zinc-100 truncate">
+              {activeDoc?.docType === 'source' ? '原稿剧本' : activeDoc?.title || '原稿剧本'}
+            </h2>
+            <p className="text-[11px] text-zinc-400">
+              {data.project.title} · {data.project.ratio}
+            </p>
           </div>
-          <div className="flex gap-1.5">
-            <button
-              onClick={() => saveDocMut.mutate()}
-              disabled={saveDocMut.isPending}
-              className="px-2.5 py-1.5 rounded-lg border border-zinc-700 hover:bg-zinc-800 text-xs text-zinc-200 flex items-center gap-1"
-            >
-              <Save className="w-3.5 h-3.5" />
-              保存
-            </button>
+          <div className="flex items-center gap-1.5">
+            <div className="flex rounded-lg bg-zinc-900 border border-zinc-800 p-0.5">
+              <button
+                type="button"
+                onClick={() => setDocViewMode('preview')}
+                className={`px-2 py-1 rounded-md text-[11px] flex items-center gap-1 transition ${
+                  docViewMode === 'preview' ? 'bg-zinc-700 text-white font-medium' : 'text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                <Eye className="w-3 h-3" />
+                预览
+              </button>
+              <button
+                type="button"
+                onClick={() => setDocViewMode('edit')}
+                className={`px-2 py-1 rounded-md text-[11px] flex items-center gap-1 transition ${
+                  docViewMode === 'edit' ? 'bg-zinc-700 text-white font-medium' : 'text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                <Pencil className="w-3 h-3" />
+                编辑
+              </button>
+            </div>
+            {docViewMode === 'edit' && (
+              <button
+                onClick={() => saveDocMut.mutate()}
+                disabled={saveDocMut.isPending}
+                className="px-2.5 py-1.5 rounded-lg border border-zinc-700 hover:bg-zinc-800 text-xs text-zinc-200 flex items-center gap-1"
+              >
+                <Save className="w-3.5 h-3.5" />
+                保存
+              </button>
+            )}
             <button
               onClick={() => breakdownMut.mutate()}
-              disabled={!sourceText.trim() || breakdownMut.isPending}
+              disabled={!(sourceDoc?.contentText || sourceText).trim() || breakdownMut.isPending}
               className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-xs text-white font-medium flex items-center gap-1"
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -379,16 +424,66 @@ export function ScriptStudioPage() {
             </button>
           </div>
         </div>
-        <textarea
-          value={sourceText}
-          onChange={(e) => setSourceText(e.target.value)}
-          placeholder="粘贴小说原文或分场剧本，点击「AI 拆解」自动生成大纲、角色/场景资产与分镜片段…"
-          className="flex-1 w-full bg-transparent p-4 text-xs text-zinc-200 leading-relaxed resize-none focus:outline-none min-h-[300px]"
-        />
+        {sortedDocs.length > 1 && (
+          <div className="px-3 py-2 border-b border-zinc-800/80 bg-zinc-900/40 flex items-center gap-1.5 overflow-x-auto shrink-0">
+            {sortedDocs.map((doc) => {
+              const selected = doc.id === activeDoc?.id;
+              const shortLabel =
+                doc.docType === 'source'
+                  ? '主剧本'
+                  : doc.title.length > 12
+                  ? doc.title.slice(0, 12) + '…'
+                  : doc.title;
+              return (
+                <button
+                  key={doc.id}
+                  type="button"
+                  title={doc.title}
+                  onClick={() => {
+                    setActiveDocId(doc.id);
+                    setSourceText(doc.contentText);
+                  }}
+                  className={`px-2 py-1 rounded-md text-[11px] whitespace-nowrap transition border ${
+                    selected
+                      ? 'bg-indigo-600/20 border-indigo-500/70 text-indigo-200 font-medium'
+                      : 'bg-zinc-900/70 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                  }`}
+                >
+                  {shortLabel}
+                </button>
+              );
+            })}
+          </div>
+        )}
+        {docViewMode === 'preview' ? (
+          <div className="flex-1 overflow-y-auto p-4 min-h-[300px]">
+            {sourceText.trim() ? (
+              <MarkdownView content={sourceText} />
+            ) : (
+              <div className="h-full flex flex-col items-center justify-center text-center py-12 space-y-2">
+                <p className="text-xs text-zinc-500">尚无剧本内容</p>
+                <button
+                  type="button"
+                  onClick={() => setDocViewMode('edit')}
+                  className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200"
+                >
+                  切换到编辑模式粘贴剧本
+                </button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <textarea
+            value={sourceText}
+            onChange={(e) => setSourceText(e.target.value)}
+            placeholder="粘贴小说原文或分场剧本（支持 Markdown），点击「保存」或「AI 拆解」…"
+            className="flex-1 w-full bg-transparent p-4 text-xs font-mono text-zinc-200 leading-relaxed resize-none focus:outline-none min-h-[300px] overflow-y-auto"
+          />
+        )}
       </section>
 
       {/* Middle: Storyboard clip list */}
-      <section className="lg:col-span-3 flex flex-col bg-zinc-900/30">
+      <section className="lg:col-span-3 flex flex-col bg-zinc-900/30 min-h-0">
         <div className="p-4 border-b border-zinc-800 flex items-center justify-between">
           <div>
             <h2 className="text-sm font-semibold text-zinc-100">分镜片段 ({clips.length})</h2>
@@ -439,7 +534,9 @@ export function ScriptStudioPage() {
                       )}
                     </div>
                   </div>
-                  <p className="text-[11px] text-zinc-400 line-clamp-2">{c.sourceStory || c.promptText || '等待编写提示词'}</p>
+                  <p className="text-[11px] text-zinc-400 line-clamp-2">
+                    {stripMarkdownPreview(c.sourceStory || c.promptText || '等待编写提示词')}
+                  </p>
                   <div className="flex flex-wrap gap-1">
                     {c.assets.map((a) => (
                       <span key={a.assetId} className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-300">
@@ -455,7 +552,7 @@ export function ScriptStudioPage() {
       </section>
 
       {/* Right: Continuity Bible + Clip Editor + Takes Gallery */}
-      <section className="lg:col-span-6 flex flex-col overflow-y-auto p-5 space-y-4">
+      <section className="lg:col-span-5 flex flex-col overflow-y-auto p-5 space-y-4 min-h-0">
         {/* Project Continuity & Visual Bible (Collapsible) */}
         <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 overflow-hidden text-xs">
           <button
@@ -706,17 +803,52 @@ export function ScriptStudioPage() {
               </div>
             )}
 
-            {/* Story + ContinueFrom + R2V Asset Binding */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <label className="space-y-1">
-                <span className="text-zinc-400">剧情桥段摘要</span>
-                <input
-                  value={editStory}
-                  onChange={(e) => setEditStory(e.target.value)}
-                  className="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-1.5 text-zinc-100"
-                />
-              </label>
-              <label className="space-y-1">
+            {/* Story (rendered Markdown preview / multi-line editor) + ContinueFrom */}
+            <div className="space-y-3 text-xs">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-zinc-300 font-medium">剧情桥段摘要 / 分镜说明</span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[11px] text-zinc-500">{editStory.length} 字</span>
+                    <div className="flex rounded-md bg-zinc-900 border border-zinc-800 p-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setStoryViewMode('preview')}
+                        className={`px-2 py-0.5 rounded text-[11px] flex items-center gap-1 transition ${
+                          storyViewMode === 'preview' ? 'bg-zinc-700 text-white font-medium' : 'text-zinc-400 hover:text-zinc-200'
+                        }`}
+                      >
+                        <Eye className="w-3 h-3" />
+                        预览
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setStoryViewMode('edit')}
+                        className={`px-2 py-0.5 rounded text-[11px] flex items-center gap-1 transition ${
+                          storyViewMode === 'edit' ? 'bg-zinc-700 text-white font-medium' : 'text-zinc-400 hover:text-zinc-200'
+                        }`}
+                      >
+                        <Pencil className="w-3 h-3" />
+                        编辑
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                {storyViewMode === 'preview' ? (
+                  <div className="w-full max-h-[260px] overflow-y-auto rounded-xl bg-zinc-950/90 border border-zinc-800 p-3.5">
+                    <MarkdownView content={editStory} compact />
+                  </div>
+                ) : (
+                  <textarea
+                    rows={7}
+                    value={editStory}
+                    onChange={(e) => setEditStory(e.target.value)}
+                    placeholder="填写本段剧情桥段、镜头切点、成片时间、生成模式与参考素材说明…"
+                    className="w-full min-h-[140px] resize-y rounded-xl bg-zinc-950 border border-zinc-800 p-3 text-xs font-mono text-zinc-100 leading-relaxed focus:outline-none focus:border-indigo-500"
+                  />
+                )}
+              </div>
+              <label className="block sm:max-w-sm space-y-1">
                 <span className="text-zinc-400">承接上游尾帧（continue_from）</span>
                 <select
                   value={editContinueFrom}

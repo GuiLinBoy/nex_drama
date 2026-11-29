@@ -105,6 +105,7 @@ func (s *Server) Handler() http.Handler {
 	api.HandleFunc("POST /api/v1/clips/{clipId}/preflight", s.handleClipPreflight)
 	api.HandleFunc("POST /api/v1/clips/{clipId}/ai-prompt", s.handleAIPromptClip)
 	api.HandleFunc("POST /api/v1/clips/{clipId}/generate-video", s.handleGenerateClipVideo)
+	api.HandleFunc("POST /api/v1/clips/{clipId}/takes/import", s.handleImportClipTake)
 	api.HandleFunc("POST /api/v1/clips/{clipId}/takes/{takeId}/select", s.handleSelectClipTake)
 	api.HandleFunc("POST /api/v1/clips/{clipId}/takes/{takeId}/reject", s.handleRejectClipTake)
 	api.HandleFunc("POST /api/v1/clips/{clipId}/takes/{takeId}/cancel", s.handleCancelClipTake)
@@ -137,6 +138,7 @@ func (s *Server) Handler() http.Handler {
 	api.HandleFunc("PATCH /api/v1/music/{musicId}", s.handleUpdateMusic)
 	api.HandleFunc("DELETE /api/v1/music/{musicId}", s.handleDeleteMusic)
 	api.HandleFunc("POST /api/v1/episodes/{epId}/assemble", s.handleAssembleEpisode)
+	api.HandleFunc("POST /api/v1/episodes/{epId}/renders/import", s.handleImportEpisodeRender)
 	api.HandleFunc("GET /api/v1/episodes/{epId}/export-bundle", s.handleExportEpisodeBundle)
 	api.HandleFunc("GET /api/v1/projects/{id}/renders", s.handleListRenders)
 

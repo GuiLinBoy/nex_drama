@@ -15,6 +15,7 @@ import (
 	"github.com/google/uuid"
 
 	"nex_drama/server/internal/domain/billing"
+	"nex_drama/server/internal/domain/review"
 	"nex_drama/server/internal/jobs"
 	"nex_drama/server/internal/providers"
 )
@@ -368,7 +369,228 @@ func (s *Server) handleGenerateClipFrame(w http.ResponseWriter, r *http.Request)
 	writeJSON(w, http.StatusAccepted, map[string]any{"taskId": taskID, "status": "queued", "slot": body.Slot})
 }
 
-// ----- Multi-Take Selection, Rejection, Upstream GPU Cancellation & Recheck -----
+// ----- Multi-Take Import, Selection, Rejection, Upstream GPU Cancellation & Recheck -----
+
+func (s *Server) handleImportClipTake(w http.ResponseWriter, r *http.Request) {
+	clipID, err := parseUUID(r.PathValue("clipId"))
+	if err != nil {
+		writeErr(w, http.StatusBadRequest, "invalid clip id")
+		return
+	}
+	var body struct {
+		MediaID        uuid.UUID       `json:"mediaId"`
+		SheetMediaID   *uuid.UUID      `json:"sheetMediaId"`
+		EndingFrameID  *uuid.UUID      `json:"endingFrameId"`
+		RunTag         string          `json:"runTag"`
+		GenMode        string          `json:"genMode"`
+		Resolution     string          `json:"resolution"`
+		DurationSec    int             `json:"durationSec"`
+		Seed           int64           `json:"seed"`
+		Steps          int             `json:"steps"`
+		UseLora        *bool           `json:"useLora"`
+		GenSeconds     *float64        `json:"genSeconds"`
+		ProviderDriver string          `json:"providerDriver"`
+		ProviderTaskID string          `json:"providerTaskId"`
+		PromptSnapshot string          `json:"promptSnapshot"`
+		RefSnapshot    json.RawMessage `json:"refSnapshot"`
+		CheckJSON      json.RawMessage `json:"checkJson"`
+		AutoPass       *bool           `json:"autoPass"`
+		Note           string          `json:"note"`
+		Select         *bool           `json:"select"`
+	}
+	if err := decodeJSON(r, &body); err != nil {
+		writeErr(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	if body.MediaID == uuid.Nil {
+		writeErr(w, http.StatusBadRequest, "mediaId 不能为空")
+		return
+	}
+
+	var projectID uuid.UUID
+	var code, clipGenMode, clipPrompt string
+	var clipDur int
+	if err := s.Pool.QueryRow(r.Context(), `
+		SELECT project_id, code, duration_sec, gen_mode, prompt_text
+		FROM clips WHERE id=$1
+	`, clipID).Scan(&projectID, &code, &clipDur, &clipGenMode, &clipPrompt); err != nil {
+		writeErr(w, http.StatusNotFound, "片段不存在")
+		return
+	}
+
+	var sha string
+	if err := s.Pool.QueryRow(r.Context(), `SELECT sha256 FROM media_objects WHERE id=$1`, body.MediaID).Scan(&sha); err != nil {
+		writeErr(w, http.StatusBadRequest, "mediaId 对应的视频媒体不存在")
+		return
+	}
+
+	genMode := strings.ToLower(strings.TrimSpace(body.GenMode))
+	if genMode != "r2v" && genMode != "i2v" && genMode != "flf" {
+		genMode = clipGenMode
+	}
+	if genMode != "r2v" && genMode != "i2v" && genMode != "flf" {
+		genMode = "r2v"
+	}
+	res := strings.TrimSpace(body.Resolution)
+	if res == "" {
+		res = "720P"
+	}
+	dur := body.DurationSec
+	if dur <= 0 {
+		dur = clipDur
+	}
+	steps := body.Steps
+	if steps <= 0 {
+		steps = 4
+	}
+	useLora := true
+	if body.UseLora != nil {
+		useLora = *body.UseLora
+	}
+	driver := strings.TrimSpace(body.ProviderDriver)
+	if driver == "" {
+		driver = "comfyui"
+	}
+	runTag := strings.TrimSpace(body.RunTag)
+	if runTag == "" {
+		runTag = time.Now().Format("20060102")
+	}
+	promptSnap := body.PromptSnapshot
+	if strings.TrimSpace(promptSnap) == "" {
+		promptSnap = clipPrompt
+	}
+	refSnap := body.RefSnapshot
+	if len(refSnap) == 0 || string(refSnap) == "null" {
+		refSnap = json.RawMessage("[]")
+	}
+	checkRaw := body.CheckJSON
+	if len(checkRaw) == 0 || string(checkRaw) == "null" {
+		checkRaw = json.RawMessage("{}")
+	}
+	shouldSelect := true
+	if body.Select != nil {
+		shouldSelect = *body.Select
+	}
+	uid, _ := currentActor(r)
+
+	tx, err := s.Pool.Begin(r.Context())
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	defer tx.Rollback(r.Context())
+
+	var maxAttempt int
+	_ = tx.QueryRow(r.Context(), `SELECT COALESCE(MAX(attempt_no), 0) FROM clip_takes WHERE clip_id=$1`, clipID).Scan(&maxAttempt)
+	attemptNo := maxAttempt + 1
+
+	takeStatus := "done"
+	if shouldSelect {
+		takeStatus = "selected"
+		_, _ = tx.Exec(r.Context(), `UPDATE clip_takes SET status='done', updated_at=NOW() WHERE clip_id=$1 AND status='selected'`, clipID)
+	}
+
+	var takeID uuid.UUID
+	err = tx.QueryRow(r.Context(), `
+		INSERT INTO clip_takes (
+			project_id, clip_id, attempt_no, run_tag, gen_mode, seed, steps, use_lora,
+			resolution, duration_sec, prompt_snapshot, ref_snapshot, media_id, ending_frame_id,
+			sheet_media_id, check_json, auto_pass, status, gen_seconds, provider_driver,
+			provider_task_id, note, created_by
+		) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23)
+		RETURNING id
+	`, projectID, clipID, attemptNo, runTag, genMode, body.Seed, steps, useLora,
+		res, dur, promptSnap, refSnap, body.MediaID, body.EndingFrameID,
+		body.SheetMediaID, checkRaw, body.AutoPass, takeStatus, body.GenSeconds, driver,
+		body.ProviderTaskID, body.Note, uid).Scan(&takeID)
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, "写入 Take 失败: "+err.Error())
+		return
+	}
+
+	if shouldSelect {
+		_, err = tx.Exec(r.Context(), `
+			UPDATE clips SET
+				selected_take_id = $1,
+				final_media_id = $2,
+				final_ending_frame_id = COALESCE($3, final_ending_frame_id),
+				fingerprint_sha256 = $4,
+				final_status = CASE WHEN final_status IN ('planned', 'failed') THEN 'generated' ELSE final_status END,
+				updated_at = NOW()
+			WHERE id = $5
+		`, takeID, body.MediaID, body.EndingFrameID, sha, clipID)
+		if err != nil {
+			writeErr(w, http.StatusInternalServerError, "更新片段定稿引用失败: "+err.Error())
+			return
+		}
+
+		shortCode := code
+		if idx := strings.LastIndex(code, "/"); idx >= 0 {
+			shortCode = code[idx+1:]
+		}
+		payload := map[string]any{
+			"mediaId":   body.MediaID,
+			"takeId":    takeID,
+			"attemptNo": attemptNo,
+			"runTag":    runTag,
+			"genMode":   genMode,
+			"autoPass":  body.AutoPass,
+			"check":     checkRaw,
+			"sha256":    sha,
+		}
+		if body.EndingFrameID != nil {
+			payload["tailFrameId"] = *body.EndingFrameID
+		}
+		if body.SheetMediaID != nil {
+			payload["sheetMediaId"] = *body.SheetMediaID
+		}
+		payloadRaw, _ := json.Marshal(payload)
+		fp := review.Digest(map[string]any{"clip": code, "take": takeID, "sha": sha})
+		summary := fmt.Sprintf("模式 %s · 导入外部 Take a%d（批次 %s）", strings.ToUpper(genMode), attemptNo, runTag)
+		if strings.TrimSpace(body.Note) != "" {
+			summary = body.Note
+		}
+		_, err = tx.Exec(r.Context(), `
+			INSERT INTO review_items (
+				project_id, review_key, stage, kind, subject_type, subject_id, subject_code,
+				title, summary, payload_json, depends_on, fingerprint_sha256, status, submitted_by
+			) VALUES ($1,$2,$3,'video','clip',$4,$5,$6,$7,$8,'[]'::jsonb,$9,'pending',$10)
+			ON CONFLICT (project_id, review_key) DO UPDATE SET
+				title = EXCLUDED.title,
+				summary = EXCLUDED.summary,
+				payload_json = EXCLUDED.payload_json,
+				fingerprint_sha256 = EXCLUDED.fingerprint_sha256,
+				status = CASE WHEN review_items.fingerprint_sha256 <> EXCLUDED.fingerprint_sha256 THEN 'pending' ELSE review_items.status END,
+				updated_at = NOW()
+		`, projectID, "video:"+code, review.StageForKind("video"), clipID, code,
+			fmt.Sprintf("视频片段审片 · %s (a%d)", shortCode, attemptNo),
+			summary, payloadRaw, fp, uid)
+		if err != nil {
+			writeErr(w, http.StatusInternalServerError, "写入导演审核项失败: "+err.Error())
+			return
+		}
+	}
+
+	if err := tx.Commit(r.Context()); err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	s.logAudit(r.Context(), projectID, r, "摄影", "clips", "take.imported", fmt.Sprintf("%s-a%d", code, attemptNo),
+		fmt.Sprintf("导入外部视频 Take (%s/%s, run=%s)", genMode, res, runTag), map[string]any{"takeId": takeID, "mediaId": body.MediaID})
+	s.Events.Publish(r.Context(), projectID, "clip.updated", clipID.String(), map[string]any{"selectedTakeId": takeID, "mediaId": body.MediaID})
+	if shouldSelect {
+		s.Events.Publish(r.Context(), projectID, "review.updated", "video:"+code, map[string]any{"kind": "video", "subjectCode": code})
+	}
+	writeJSON(w, http.StatusCreated, map[string]any{
+		"takeId":        takeID,
+		"attemptNo":     attemptNo,
+		"selected":      shouldSelect,
+		"mediaId":       body.MediaID,
+		"sheetMediaId":  body.SheetMediaID,
+		"endingFrameId": body.EndingFrameID,
+	})
+}
 
 func (s *Server) handleSelectClipTake(w http.ResponseWriter, r *http.Request) {
 	clipID, err := parseUUID(r.PathValue("clipId"))
